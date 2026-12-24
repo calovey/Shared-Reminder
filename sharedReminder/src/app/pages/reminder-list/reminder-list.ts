@@ -1,9 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslocoModule } from '@jsverse/transloco';
-import { Subscription } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
+import { distinctUntilChanged, map, Subscription } from 'rxjs';
 import { Reminder } from '../../core/models/reminderModel';
+import { NotificationService } from '../../core/services/notificationService';
 import { ReminderService } from '../../core/services/reminderService';
 import { WorkspaceService } from '../../core/services/workspaceService';
 
@@ -20,20 +22,60 @@ export class ReminderListComponent implements OnInit, OnDestroy {
   newReminder = '';
 
   private remindersSubscription?: Subscription;
+  private routeSubscription?: Subscription;
 
   constructor(
     private _reminderService: ReminderService,
     private _workspaceService: WorkspaceService,
+    private _notification: NotificationService,
+    private _transloco: TranslocoService,
+    private _route: ActivatedRoute,
+    private _router: Router,
     private _cdr: ChangeDetectorRef,
   ) { }
 
-  async ngOnInit() {
-    this.workspaceCode = await this._workspaceService.getOrCreateWorkspace();
-    this.loadReminders();
+  ngOnInit() {
+    // The URL (/app/reminders/:code) decides which workspace is shown.
+    this.routeSubscription = this._route.paramMap
+      .pipe(map((params) => params.get('code')), distinctUntilChanged())
+      .subscribe((code) => this.openWorkspace(code));
   }
 
   ngOnDestroy() {
+    this.routeSubscription?.unsubscribe();
     this.remindersSubscription?.unsubscribe();
+  }
+
+  private async openWorkspace(rawCode: string | null) {
+    try {
+      if (!rawCode) {
+        const code = await this._workspaceService.getOrCreateWorkspace();
+        this._router.navigate(['/app/reminders', code], { replaceUrl: true });
+        return;
+      }
+
+      const code = this._workspaceService.normalizeCode(rawCode);
+      await this._workspaceService.ensureLoaded();
+
+      if (this._workspaceService.hasWorkspace(code)) {
+        await this._workspaceService.setActiveWorkspace(code);
+      } else {
+        // Opened via a shared link: join and add it to the sidebar.
+        await this._workspaceService.joinWorkspace(code);
+        this._notification.showSuccess(
+          this._transloco.translate('workspaceDialog.join.success.message', { code }),
+          this._transloco.translate('workspaceDialog.join.success.title'),
+        );
+      }
+
+      this.workspaceCode = code;
+      this.reminders = [];
+      this.loadReminders();
+    } catch (err) {
+      console.error(err);
+      this._notification.showError(this._transloco.translate('workspaceDialog.join.errors.notFound'));
+      this._router.navigate(['/app'], { replaceUrl: true });
+    }
   }
 
   loadReminders() {

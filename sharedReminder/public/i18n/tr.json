@@ -97,11 +97,14 @@
   },
   "sidebar": {
     "newList": "Yeni Liste",
-    "lists": {
-      "unforgettable": "Unutulmayacaklar",
-      "shopping": "Alışveriş",
-      "todos": "Yapılacaklar"
-    }
+    "joinWithCode": "Kodla Katıl",
+    "rename": "Yeniden adlandır",
+    "renameHint": "Enter: kaydet · Esc: vazgeç · Boş bırakırsan kod görünür",
+    "renameError": "İsim kaydedilemedi. Lütfen tekrar dene.",
+    "remove": "Listeden kaldır",
+    "removeConfirm": "Bu liste menünden kaldırılacak. Hatırlatıcılar silinmez; aynı kodla tekrar ekleyebilirsin.",
+    "cancel": "Vazgeç",
+    "removeError": "Liste kaldırılamadı. Lütfen tekrar dene."
   },
   "reminders": {
     "newReminder": "Yeni Hatırlatıcı",
@@ -116,6 +119,41 @@
     "copied": "Kopyalandı ✓",
     "orViaSocial": "Veya sosyal medyada",
     "generating": "Kod oluşturuluyor..."
+  },
+  "workspaceDialog": {
+    "nameLabel": "Liste adı",
+    "optional": "isteğe bağlı",
+    "cancel": "Vazgeç",
+    "create": {
+      "title": "Yeni liste",
+      "description": "Boş bir liste oluşturulur. Kodunu paylaşarak başkalarını davet edebilirsin.",
+      "namePlaceholder": "Örn. Alışveriş",
+      "submit": "Oluştur",
+      "saving": "Oluşturuluyor...",
+      "success": {
+        "title": "Liste oluşturuldu",
+        "message": "Başkalarını davet etmek için kodunu paylaş."
+      },
+      "error": "Liste oluşturulamadı. Lütfen tekrar dene."
+    },
+    "join": {
+      "title": "Kodla katıl",
+      "description": "Birinin paylaştığı kodu gir; listesi sol menüne eklenir.",
+      "codeLabel": "Kod",
+      "namePlaceholder": "Örn. Annemin listesi",
+      "submit": "Katıl",
+      "saving": "Katılınıyor...",
+      "alreadyInList": "Bu liste zaten menünde, ona geçildi.",
+      "success": {
+        "title": "Katıldın",
+        "message": "{{code}} listesi menüne eklendi."
+      },
+      "errors": {
+        "invalid": "6 karakterlik geçerli bir kod gir.",
+        "notFound": "Bu koda ait bir liste bulunamadı.",
+        "generic": "Listeye katılınamadı. Lütfen tekrar dene."
+      }
+    }
   },
   "notifications": {
     "close": "Bildirimi kapat",
