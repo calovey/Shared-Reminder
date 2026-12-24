@@ -104,7 +104,8 @@
     "remove": "Quitar del menú",
     "removeConfirm": "Esta lista se quitará de tu menú. Los recordatorios no se borran; puedes volver a añadirla con el mismo código.",
     "cancel": "Cancelar",
-    "removeError": "No se pudo quitar la lista. Inténtalo de nuevo."
+    "removeError": "No se pudo quitar la lista. Inténtalo de nuevo.",
+    "close": "Cerrar menú"
   },
   "reminders": {
     "newReminder": "Nuevo recordatorio",

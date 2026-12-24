@@ -1,28 +1,30 @@
-<aside [class]="'fixed lg:sticky top-[57px] left-0 h-[calc(100vh-57px)] w-72 bg-white/70 dark:bg-[#111827]/40 backdrop-blur-xl border-r border-gray-200/50 dark:border-white/5 transform transition-transform duration-300 z-40 ' + (isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0')">
-  <div class="p-4 space-y-4 h-full flex flex-col">
+<aside [class]="'fixed lg:sticky top-0 lg:top-[57px] left-0 h-dvh lg:h-[calc(100vh-57px)] w-72 max-w-[85vw] lg:w-64 bg-white dark:bg-gray-900 lg:bg-white/70 lg:dark:bg-[#111827]/40 backdrop-blur-xl border-r border-gray-200/50 dark:border-white/5 transform transition-transform duration-300 z-[60] lg:z-40 shadow-2xl lg:shadow-none ' + (isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0')">
+  <div class="p-3 space-y-3 h-full flex flex-col">
+    <!-- Drawer header (mobile only): covers the top bar while the menu is open -->
+    <div class="flex items-center justify-between lg:hidden -mx-1 pb-2 border-b border-gray-200/70 dark:border-gray-700/60">
+      <div class="flex min-w-0 items-center gap-2 px-1">
+        <img src="assets/icons/icon-96x96.png" alt="" class="h-7 w-7 shrink-0" />
+        <span class="truncate font-semibold bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 bg-clip-text text-transparent">{{ 'header.title' | transloco }}</span>
+      </div>
+      <button (click)="closeMenu.emit()" [title]="'sidebar.close' | transloco" [attr.aria-label]="'sidebar.close' | transloco"
+        class="shrink-0 p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
     <div class="space-y-2">
       <button
         (click)="onNewList()"
-        class="w-full py-3 px-4 mt-4 bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-500 dark:to-pink-500 text-white rounded-xl font-medium shadow-lg shadow-purple-500/20 hover:shadow-xl
-        hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        class="w-full py-2 px-3 mt-2 bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-500 dark:to-pink-500 text-white text-sm rounded-lg font-medium shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
         </svg>
         {{ 'sidebar.newList' | transloco }}
       </button>
-
-      <button
-        (click)="onJoinWithCode()"
-        class="w-full py-2.5 px-4 rounded-xl font-medium text-purple-700 dark:text-purple-300 border border-purple-300/70 dark:border-purple-500/30 hover:bg-purple-50 dark:hover:bg-white/5 transition-all duration-200 flex items-center justify-center gap-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
-        </svg>
-        {{ 'sidebar.joinWithCode' | transloco }}
-      </button>
     </div>
 
-    <nav class="space-y-1 overflow-y-auto flex-1 -mx-1 px-1">
+    <nav class="space-y-0.5 overflow-y-auto flex-1 -mx-1 px-1">
       @for (item of (workspaces$ | async) ?? []; track item.code; let count = $count) {
       <div class="group relative">
         @if (editingCode === item.code) {
@@ -37,18 +39,18 @@
           (blur)="saveRename(item)"
           [placeholder]="item.code"
           [attr.aria-label]="'sidebar.rename' | transloco"
-          class="w-full px-4 py-3 rounded-xl font-medium text-center bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 placeholder-gray-400 border border-purple-400 dark:border-purple-500/60 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors" />
+          class="w-full px-3 py-2 rounded-lg text-sm font-medium text-center bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 placeholder-gray-400 border border-purple-400 dark:border-purple-500/60 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors" />
         <p class="mt-1 px-1 text-[11px] text-gray-500 dark:text-gray-400 text-center">{{ 'sidebar.renameHint' | transloco }}</p>
         } @else {
         <button
           (click)="onListClick(item)"
           (dblclick)="startRename(item, $event)"
-          [class]="'w-full text-left px-4 py-3 rounded-xl font-medium transition-all duration-200 ' +
+          [class]="'w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ' +
           ((activeCode$ | async) === item.code
-            ? 'bg-gradient-to-r from-purple-500/80 to-pink-500/80 text-white shadow-lg shadow-purple-500/20 backdrop-blur-sm'
+            ? 'bg-gradient-to-r from-purple-500/80 to-pink-500/80 text-white shadow-sm'
             : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100/50 dark:hover:bg-white/5')">
 
-          <div class="flex items-center justify-center px-12">
+          <div class="flex items-center justify-center px-10">
             @if (item.name) {
             <span class="truncate">{{ item.name }}</span>
             } @else {
@@ -59,14 +61,14 @@
 
         @if (confirmRemoveCode !== item.code) {
         <!-- Always visible on touch screens, on hover on desktop -->
-        <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100 transition-opacity"
+        <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100 transition-opacity"
           [ngClass]="(activeCode$ | async) === item.code ? 'text-white/90' : 'text-gray-400'">
           <button
             (click)="startRename(item, $event)"
             [title]="'sidebar.rename' | transloco"
             [attr.aria-label]="'sidebar.rename' | transloco"
-            class="p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 hover:text-purple-600 dark:hover:text-purple-300 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            class="p-1 rounded-md hover:bg-black/10 dark:hover:bg-white/10 hover:text-purple-600 dark:hover:text-purple-300 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M15.232 5.232l3.536 3.536M9 13l6.232-6.232a2.5 2.5 0 113.536 3.536L12.536 16.536 8 18l1.464-4.536z"/>
             </svg>
@@ -77,8 +79,8 @@
             (click)="askRemove(item, $event)"
             [title]="'sidebar.remove' | transloco"
             [attr.aria-label]="'sidebar.remove' | transloco"
-            class="p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 hover:text-red-500 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            class="p-1 rounded-md hover:bg-black/10 dark:hover:bg-white/10 hover:text-red-500 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
@@ -88,15 +90,15 @@
         }
 
         @if (confirmRemoveCode === item.code) {
-        <div class="mt-1 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 p-3">
+        <div class="mt-1 rounded-lg border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 p-3">
           <p class="text-xs text-amber-900 dark:text-amber-100">{{ 'sidebar.removeConfirm' | transloco }}</p>
           <div class="flex justify-end gap-2 mt-2">
             <button (click)="cancelRemove($event)"
-              class="px-3 py-1 rounded-lg text-xs bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              class="px-2.5 py-1 rounded-md text-xs bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
               {{ 'sidebar.cancel' | transloco }}
             </button>
             <button (click)="confirmRemove(item, $event)"
-              class="px-3 py-1 rounded-lg text-xs text-white bg-red-500 hover:bg-red-600 transition-colors">
+              class="px-2.5 py-1 rounded-md text-xs text-white bg-red-500 hover:bg-red-600 transition-colors">
               {{ 'sidebar.remove' | transloco }}
             </button>
           </div>
@@ -105,5 +107,18 @@
       </div>
       }
     </nav>
+
+    <!-- Bottom of the sidebar -->
+    <div class="pt-3 border-t border-gray-200/70 dark:border-gray-700/60">
+      <button
+        (click)="onJoinWithCode()"
+        class="w-full py-1.5 px-3 rounded-lg text-sm font-medium text-purple-700 dark:text-purple-300 border border-purple-300/70 dark:border-purple-500/30 hover:bg-purple-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+        </svg>
+        {{ 'sidebar.joinWithCode' | transloco }}
+      </button>
+    </div>
   </div>
 </aside>

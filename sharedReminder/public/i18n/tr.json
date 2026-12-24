@@ -104,7 +104,8 @@
     "remove": "Listeden kaldır",
     "removeConfirm": "Bu liste menünden kaldırılacak. Hatırlatıcılar silinmez; aynı kodla tekrar ekleyebilirsin.",
     "cancel": "Vazgeç",
-    "removeError": "Liste kaldırılamadı. Lütfen tekrar dene."
+    "removeError": "Liste kaldırılamadı. Lütfen tekrar dene.",
+    "close": "Menüyü kapat"
   },
   "reminders": {
     "newReminder": "Yeni Hatırlatıcı",

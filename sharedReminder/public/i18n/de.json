@@ -104,7 +104,8 @@
     "remove": "Aus Menü entfernen",
     "removeConfirm": "Diese Liste wird aus deinem Menü entfernt. Erinnerungen werden nicht gelöscht; mit demselben Code kannst du sie wieder hinzufügen.",
     "cancel": "Abbrechen",
-    "removeError": "Liste konnte nicht entfernt werden. Bitte versuche es erneut."
+    "removeError": "Liste konnte nicht entfernt werden. Bitte versuche es erneut.",
+    "close": "Menü schließen"
   },
   "reminders": {
     "newReminder": "Neue Erinnerung",

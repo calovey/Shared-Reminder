@@ -104,7 +104,8 @@
     "remove": "Remove from list",
     "removeConfirm": "This list will be removed from your menu. Reminders are not deleted; you can add it back with the same code.",
     "cancel": "Cancel",
-    "removeError": "Could not remove the list. Please try again."
+    "removeError": "Could not remove the list. Please try again.",
+    "close": "Close menu"
   },
   "reminders": {
     "newReminder": "New Reminder",
