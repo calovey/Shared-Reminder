@@ -3,7 +3,7 @@
 > **A cross-platform (Web, iOS, Android) shared reminder & list application**
 > Built with **Angular**, **PWA**,  **Tailwind** and **Firebase**.
 
-This project is a Progressive Web App (PWA) that allows two or more users to collaborate in a **shared workspace**, creating **lists and reminders** with **real-time synchronization** and **offline-first** support.
+This project is a Progressive Web App (PWA) that lets two or more users share **reminder lists** by invite code, with **real-time synchronization** across devices.
 
 ---
 
@@ -12,34 +12,46 @@ This project is a Progressive Web App (PWA) that allows two or more users to col
 * 📱 **Progressive Web App (PWA)**
 
   * Installable on iOS and Android home screens
-  * Offline-first architecture
+  * App shell cached by the Angular Service Worker
   * Native-like mobile experience
 
-* 👥 **Shared Workspace (Invite by Code)**
+* 👥 **Shared Lists (Invite by Code)**
 
-  * Auto-generated 6-digit workspace code
-  * Join a workspace using a codes
-  * Real-time shared data between users
+  * Every list gets an auto-generated 6-character code (letters and digits, e.g. `K7QM2P`)
+  * Join someone's list by entering its code, or by opening its link (`/app/reminders/{code}`)
+  * Joined lists stay in your sidebar
+
+* 📋 **Multiple Lists**
+
+  * Create as many lists as you like, each with its own code
+  * Give a list a name, rename it, or remove it from your sidebar
+  * Names are personal: each member can name the same list differently
 
 * 🔄 **Real-time Synchronization**
 
   * Instant updates across all connected devices
   * No manual refresh required
 
-* 🔔 **Reminders & Notifications**
+* ✅ **Reminders**
 
-  * Date & time based reminders
-  * Push notification support (PWA)
+  * Add, complete and delete reminders
 
-* 📋 **Multiple Lists**
+* 🔐 **Accounts**
 
-  * Create and manage multiple lists (e.g. Shopping, Important Notes)
-  * Simple and clean list-based UI
+  * Email & password sign-up and sign-in
+  * Password reset by email
 
-* 📴 **Offline Support**
+* 🌍 **Languages & Themes**
 
-  * Create and edit items while offline
-  * Automatic sync when connection is restored
+  * English, Turkish, German and Spanish
+  * Light and dark theme
+
+### 🗺️ Planned
+
+* Date & time based reminders
+* Push notifications (Firebase Cloud Messaging)
+* Offline editing with automatic sync (Firestore offline persistence)
+* Leaving a shared list
 
 ---
 
@@ -48,8 +60,8 @@ This project is a Progressive Web App (PWA) that allows two or more users to col
 * **Frontend:** Angular
 * **PWA:** Angular Service Worker
 * **Backend / Realtime DB:** Firebase Firestore
-* **Authentication:** Firebase Auth (Anonymous / Code-based workspace access)
-* **Notifications:** Firebase Cloud Messaging (FCM)
+* **Authentication:** Firebase Auth (email & password)
+* **Translations:** Transloco
 * **Styling:** Tailwind CSS (utility-first, mobile-first, Apple-inspired UI)
 
 ---
@@ -58,22 +70,40 @@ This project is a Progressive Web App (PWA) that allows two or more users to col
 
 * **App Shell Layout**
 
-  * Fixed top navigation bar (workspace name + share button)
-  * Hamburger menu with list navigation
-  * Main content rendered via Angular Router
+  * Top bar (theme, language, share, sign out)
+  * Sidebar with your lists (a slide-in drawer on mobile)
+  * Main content rendered via Angular Router (`/app/reminders/{code}`)
 
-* **Data Model (Simplified)**
+* **Data Model (Firestore)**
+
+  Each list in the sidebar is a **workspace**. Its document ID is its invite code.
 
   ```
   workspaces
-    └── {workspaceId}
-        ├── name
-        ├── code
-        ├── lists
-        │   └── {listId}
-        │       └── items
-        └── members
+    └── {code}                  e.g. "K7QM2P"
+        ├── createdAt
+        ├── createdBy           uid of the creator
+        ├── members             array of uids
+        └── reminders
+            └── {reminderId}
+                ├── text
+                ├── completed
+                ├── createdAt
+                └── createdBy
+
+  users
+    └── {uid}
+        ├── email
+        ├── displayName
+        ├── createdAt
+        ├── activeWorkspaceCode   list opened last
+        └── workspaces            [{ code, name }] — the user's sidebar
   ```
+
+  * A user can read and change only their own `users/{uid}` document.
+  * Only members can read or write a workspace's reminders.
+  * List names live in each user's `workspaces` entry, not on the workspace,
+    so the same list can have a different name for each member.
 
 ---
 
@@ -120,7 +150,7 @@ ng build --configuration production
 
 ## 📌 Notes
 
-* This project intentionally avoids SSR (Server-Side Rendering) due to its authenticated, offline-first nature.
+* This project intentionally avoids SSR (Server-Side Rendering) because every page sits behind sign-in.
 * UI/UX is designed to follow mobile and Apple Human Interface Guidelines.
 
 ---
