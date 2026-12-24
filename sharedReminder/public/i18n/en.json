@@ -97,11 +97,14 @@
   },
   "sidebar": {
     "newList": "New List",
-    "lists": {
-      "unforgettable": "Unforgettable",
-      "shopping": "Shopping",
-      "todos": "Todos"
-    }
+    "joinWithCode": "Join with Code",
+    "rename": "Rename",
+    "renameHint": "Enter: save · Esc: cancel · Leave empty to show the code",
+    "renameError": "Could not save the name. Please try again.",
+    "remove": "Remove from list",
+    "removeConfirm": "This list will be removed from your menu. Reminders are not deleted; you can add it back with the same code.",
+    "cancel": "Cancel",
+    "removeError": "Could not remove the list. Please try again."
   },
   "reminders": {
     "newReminder": "New Reminder",
@@ -116,6 +119,41 @@
     "copied": "Copied ✓",
     "orViaSocial": "Or via social",
     "generating": "Generating code..."
+  },
+  "workspaceDialog": {
+    "nameLabel": "List name",
+    "optional": "optional",
+    "cancel": "Cancel",
+    "create": {
+      "title": "New list",
+      "description": "An empty list is created. Share its code to invite others.",
+      "namePlaceholder": "e.g. Shopping",
+      "submit": "Create",
+      "saving": "Creating...",
+      "success": {
+        "title": "List created",
+        "message": "Share its code to invite others."
+      },
+      "error": "Could not create the list. Please try again."
+    },
+    "join": {
+      "title": "Join with code",
+      "description": "Enter a code someone shared with you; their list is added to your menu.",
+      "codeLabel": "Code",
+      "namePlaceholder": "e.g. Mom's list",
+      "submit": "Join",
+      "saving": "Joining...",
+      "alreadyInList": "This list is already in your menu, switched to it.",
+      "success": {
+        "title": "Joined",
+        "message": "List {{code}} was added to your menu."
+      },
+      "errors": {
+        "invalid": "Enter a valid 6-character code.",
+        "notFound": "No list found with this code.",
+        "generic": "Could not join the list. Please try again."
+      }
+    }
   },
   "notifications": {
     "close": "Close notification",

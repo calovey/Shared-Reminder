@@ -36,12 +36,15 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       {
+        // No code in the URL: the list opens the user's active workspace.
         path: '',
-        redirectTo: 'reminders/unforgettable',
-        pathMatch: 'full'
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('./pages/reminder-list/reminder-list')
+            .then(m => m.ReminderListComponent)
       },
       {
-        path: 'reminders/:listName',
+        path: 'reminders/:code',
         loadComponent: () =>
           import('./pages/reminder-list/reminder-list')
             .then(m => m.ReminderListComponent)

@@ -97,11 +97,14 @@
   },
   "sidebar": {
     "newList": "Neue Liste",
-    "lists": {
-      "unforgettable": "Unvergesslich",
-      "shopping": "Einkaufen",
-      "todos": "Aufgaben"
-    }
+    "joinWithCode": "Mit Code beitreten",
+    "rename": "Umbenennen",
+    "renameHint": "Enter: speichern · Esc: abbrechen · Leer lassen, um den Code anzuzeigen",
+    "renameError": "Name konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "remove": "Aus Menü entfernen",
+    "removeConfirm": "Diese Liste wird aus deinem Menü entfernt. Erinnerungen werden nicht gelöscht; mit demselben Code kannst du sie wieder hinzufügen.",
+    "cancel": "Abbrechen",
+    "removeError": "Liste konnte nicht entfernt werden. Bitte versuche es erneut."
   },
   "reminders": {
     "newReminder": "Neue Erinnerung",
@@ -116,6 +119,41 @@
     "copied": "Kopiert ✓",
     "orViaSocial": "Oder über soziale Medien",
     "generating": "Code wird erstellt..."
+  },
+  "workspaceDialog": {
+    "nameLabel": "Listenname",
+    "optional": "optional",
+    "cancel": "Abbrechen",
+    "create": {
+      "title": "Neue Liste",
+      "description": "Eine leere Liste wird erstellt. Teile ihren Code, um andere einzuladen.",
+      "namePlaceholder": "z. B. Einkaufen",
+      "submit": "Erstellen",
+      "saving": "Wird erstellt...",
+      "success": {
+        "title": "Liste erstellt",
+        "message": "Teile den Code, um andere einzuladen."
+      },
+      "error": "Liste konnte nicht erstellt werden. Bitte versuche es erneut."
+    },
+    "join": {
+      "title": "Mit Code beitreten",
+      "description": "Gib einen geteilten Code ein; die Liste wird deinem Menü hinzugefügt.",
+      "codeLabel": "Code",
+      "namePlaceholder": "z. B. Mamas Liste",
+      "submit": "Beitreten",
+      "saving": "Wird beigetreten...",
+      "alreadyInList": "Diese Liste ist bereits in deinem Menü, zu ihr gewechselt.",
+      "success": {
+        "title": "Beigetreten",
+        "message": "Liste {{code}} wurde deinem Menü hinzugefügt."
+      },
+      "errors": {
+        "invalid": "Gib einen gültigen 6-stelligen Code ein.",
+        "notFound": "Keine Liste mit diesem Code gefunden.",
+        "generic": "Beitritt fehlgeschlagen. Bitte versuche es erneut."
+      }
+    }
   },
   "notifications": {
     "close": "Benachrichtigung schließen",

@@ -97,11 +97,14 @@
   },
   "sidebar": {
     "newList": "Nueva lista",
-    "lists": {
-      "unforgettable": "Inolvidables",
-      "shopping": "Compras",
-      "todos": "Tareas"
-    }
+    "joinWithCode": "Unirse con código",
+    "rename": "Renombrar",
+    "renameHint": "Enter: guardar · Esc: cancelar · Déjalo vacío para mostrar el código",
+    "renameError": "No se pudo guardar el nombre. Inténtalo de nuevo.",
+    "remove": "Quitar del menú",
+    "removeConfirm": "Esta lista se quitará de tu menú. Los recordatorios no se borran; puedes volver a añadirla con el mismo código.",
+    "cancel": "Cancelar",
+    "removeError": "No se pudo quitar la lista. Inténtalo de nuevo."
   },
   "reminders": {
     "newReminder": "Nuevo recordatorio",
@@ -116,6 +119,41 @@
     "copied": "Copiado ✓",
     "orViaSocial": "O por redes sociales",
     "generating": "Generando código..."
+  },
+  "workspaceDialog": {
+    "nameLabel": "Nombre de la lista",
+    "optional": "opcional",
+    "cancel": "Cancelar",
+    "create": {
+      "title": "Nueva lista",
+      "description": "Se crea una lista vacía. Comparte su código para invitar a otros.",
+      "namePlaceholder": "p. ej. Compras",
+      "submit": "Crear",
+      "saving": "Creando...",
+      "success": {
+        "title": "Lista creada",
+        "message": "Comparte su código para invitar a otros."
+      },
+      "error": "No se pudo crear la lista. Inténtalo de nuevo."
+    },
+    "join": {
+      "title": "Unirse con código",
+      "description": "Introduce un código que te hayan compartido; su lista se añade a tu menú.",
+      "codeLabel": "Código",
+      "namePlaceholder": "p. ej. Lista de mamá",
+      "submit": "Unirse",
+      "saving": "Uniéndose...",
+      "alreadyInList": "Esta lista ya está en tu menú, se cambió a ella.",
+      "success": {
+        "title": "Te uniste",
+        "message": "La lista {{code}} se añadió a tu menú."
+      },
+      "errors": {
+        "invalid": "Introduce un código válido de 6 caracteres.",
+        "notFound": "No existe ninguna lista con este código.",
+        "generic": "No se pudo unir a la lista. Inténtalo de nuevo."
+      }
+    }
   },
   "notifications": {
     "close": "Cerrar notificación",
