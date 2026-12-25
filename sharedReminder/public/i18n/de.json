@@ -111,7 +111,18 @@
     "newReminder": "Neue Erinnerung",
     "placeholder": "Gib hier deine Erinnerung ein...",
     "add": "Erinnerung hinzufügen",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "time": {
+      "set": "Erinnerungszeit",
+      "change": "Zeit ändern",
+      "save": "Speichern",
+      "remove": "Entfernen",
+      "cancel": "Abbrechen",
+      "today": "Heute {{time}}",
+      "tomorrow": "Morgen {{time}}",
+      "pastError": "Du kannst keine Zeit in der Vergangenheit wählen.",
+      "saveError": "Erinnerung konnte nicht gespeichert werden. Bitte versuche es erneut."
+    }
   },
   "shareCode": {
     "description": "Teile diesen privaten Code, um jemanden in deinen Arbeitsbereich einzuladen. Nur Personen mit diesem Code können auf eure geteilten Erinnerungen zugreifen.",

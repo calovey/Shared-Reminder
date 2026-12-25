@@ -39,9 +39,33 @@
           </textarea>
         </div>
 
-        <div class="flex justify-end">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Optional reminder time -->
+          <div class="flex items-center gap-1.5">
+            <button type="button" (click)="toggleNewTime()"
+              [title]="'reminders.time.set' | transloco"
+              class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm transition-colors"
+              [ngClass]="showNewTime
+                ? 'bg-purple-50 text-purple-700 dark:bg-purple-500/15 dark:text-purple-300'
+                : 'text-gray-500 hover:bg-gray-100 hover:text-purple-600 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-purple-300'">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+              @if (!showNewTime) {
+              <span>{{ 'reminders.time.set' | transloco }}</span>
+              }
+            </button>
+
+            @if (showNewTime) {
+            <input type="datetime-local" [(ngModel)]="newReminderTime" [min]="minTime"
+              [attr.aria-label]="'reminders.time.set' | transloco"
+              class="px-2 py-1 rounded-lg text-sm bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500 [color-scheme:light] dark:[color-scheme:dark]" />
+            }
+          </div>
+
           <button
-            class="px-4 py-1.5 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm rounded-lg font-medium shadow-sm hover:opacity-90 transition-opacity flex items-center gap-1.5"
+            class="ml-auto px-4 py-1.5 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm rounded-lg font-medium shadow-sm hover:opacity-90 transition-opacity flex items-center gap-1.5"
             (click)="addReminder()">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -71,7 +95,56 @@
               [class]="'transition-all duration-200 ' +  (reminder.completed ? 'line-through opacity-40 text-gray-500' : 'text-gray-800 dark:text-gray-200')">
               {{ reminder.text }}
             </p>
+
+            @if (reminder.remindAt && editingTimeId !== reminder.id) {
+            <button type="button" (click)="startEditTime(reminder)" [title]="'reminders.time.change' | transloco"
+              class="mt-0.5 inline-flex items-center gap-1 rounded-md text-xs font-medium transition-colors hover:underline"
+              [ngClass]="isOverdue(reminder)
+                ? 'text-red-500 dark:text-red-400'
+                : reminder.completed ? 'text-gray-400 dark:text-gray-500' : 'text-purple-600 dark:text-purple-400'">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+              {{ formatTime(reminder) }}
+            </button>
+            }
+
+            @if (editingTimeId === reminder.id) {
+            <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <input type="datetime-local" [(ngModel)]="editTimeValue" [min]="minTime"
+                (keydown.enter)="saveEditTime(reminder)" (keydown.escape)="cancelEditTime()"
+                [attr.aria-label]="'reminders.time.set' | transloco"
+                class="px-2 py-1 rounded-lg text-sm bg-gray-50 dark:bg-gray-900/60 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500 [color-scheme:light] dark:[color-scheme:dark]" />
+              <button type="button" (click)="saveEditTime(reminder)"
+                class="px-2.5 py-1 rounded-md text-xs font-medium text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 transition-opacity">
+                {{ 'reminders.time.save' | transloco }}
+              </button>
+              @if (reminder.remindAt) {
+              <button type="button" (click)="clearTime(reminder)"
+                class="px-2.5 py-1 rounded-md text-xs font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 transition-colors">
+                {{ 'reminders.time.remove' | transloco }}
+              </button>
+              }
+              <button type="button" (click)="cancelEditTime()"
+                class="px-2.5 py-1 rounded-md text-xs text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 transition-colors">
+                {{ 'reminders.time.cancel' | transloco }}
+              </button>
+            </div>
+            }
           </div>
+
+          @if (!reminder.remindAt && !reminder.completed && editingTimeId !== reminder.id) {
+          <button (click)="startEditTime(reminder)"
+            class="flex-shrink-0 p-1.5 text-gray-400 hover:text-purple-600 hover:bg-purple-50 dark:hover:text-purple-300 dark:hover:bg-purple-900/20 rounded-md transition-colors duration-200"
+            [title]="'reminders.time.set' | transloco" [attr.aria-label]="'reminders.time.set' | transloco">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+          </button>
+          }
+
           <button (click)="deleteReminder(reminder)"
             class="flex-shrink-0 p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors duration-200"
             [title]="'reminders.delete' | transloco">

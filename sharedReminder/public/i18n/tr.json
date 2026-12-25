@@ -111,7 +111,18 @@
     "newReminder": "Yeni Hatırlatıcı",
     "placeholder": "Hatırlatıcını buraya yaz...",
     "add": "Hatırlatıcı Ekle",
-    "delete": "Sil"
+    "delete": "Sil",
+    "time": {
+      "set": "Hatırlatma zamanı",
+      "change": "Zamanı değiştir",
+      "save": "Kaydet",
+      "remove": "Kaldır",
+      "cancel": "Vazgeç",
+      "today": "Bugün {{time}}",
+      "tomorrow": "Yarın {{time}}",
+      "pastError": "Geçmiş bir zaman seçemezsin.",
+      "saveError": "Hatırlatıcı kaydedilemedi. Lütfen tekrar dene."
+    }
   },
   "shareCode": {
     "description": "Birini çalışma alanına davet etmek için bu özel kodu paylaş. Paylaşılan hatırlatıcılarına yalnızca bu koda sahip kişiler erişebilir.",

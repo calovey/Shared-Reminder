@@ -11,6 +11,7 @@ import {
     orderBy,
     query,
     serverTimestamp,
+    Timestamp,
     updateDoc
 } from 'firebase/firestore';
 
@@ -32,7 +33,8 @@ export class ReminderService {
         return collectionData(q, { idField: 'id' }) as Observable<Reminder[]>;
     }
 
-    async addReminder(workspaceCode: string, text: string) {
+    /** remindAt is optional: reminders without a time are saved without the field. */
+    async addReminder(workspaceCode: string, text: string, remindAt: Date | null = null) {
         const user = await this.requireAuth();
         const remindersRef = this.getCollection(workspaceCode);
 
@@ -40,7 +42,22 @@ export class ReminderService {
             text,
             completed: false,
             createdAt: serverTimestamp(),
-            createdBy: user.uid
+            createdBy: user.uid,
+            ...(remindAt ? { remindAt: Timestamp.fromDate(remindAt) } : {})
+        });
+    }
+
+    /** Sets, changes or (with null) clears a reminder's time. */
+    async setReminderTime(workspaceCode: string, reminderId: string, remindAt: Date | null) {
+        await this.requireAuth();
+
+        const reminderDoc = doc(
+            this._firestore,
+            `workspaces/${workspaceCode}/reminders/${reminderId}`
+        );
+
+        await updateDoc(reminderDoc, {
+            remindAt: remindAt ? Timestamp.fromDate(remindAt) : null
         });
     }
 

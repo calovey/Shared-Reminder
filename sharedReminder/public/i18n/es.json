@@ -111,7 +111,18 @@
     "newReminder": "Nuevo recordatorio",
     "placeholder": "Escribe tu recordatorio aquí...",
     "add": "Añadir recordatorio",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "time": {
+      "set": "Hora del aviso",
+      "change": "Cambiar hora",
+      "save": "Guardar",
+      "remove": "Quitar",
+      "cancel": "Cancelar",
+      "today": "Hoy {{time}}",
+      "tomorrow": "Mañana {{time}}",
+      "pastError": "No puedes elegir una hora pasada.",
+      "saveError": "No se pudo guardar el recordatorio. Inténtalo de nuevo."
+    }
   },
   "shareCode": {
     "description": "Comparte este código privado para invitar a alguien a tu espacio de trabajo. Solo las personas con este código pueden acceder a tus recordatorios compartidos.",
