@@ -93,7 +93,12 @@
     "menu": "Menü",
     "toggleTheme": "Temayı değiştir",
     "share": "Paylaş",
-    "logout": "Çıkış Yap"
+    "logout": "Çıkış Yap",
+    "logoutConfirm": {
+      "title": "Çıkış yapılsın mı?",
+      "message": "Bu cihazda hesabından çıkış yapacaksın ve bu cihaza hatırlatıcı bildirimleri gelmeyecek.",
+      "cancel": "Vazgeç"
+    }
   },
   "sidebar": {
     "newList": "Yeni Liste",
