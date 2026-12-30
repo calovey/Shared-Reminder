@@ -33,7 +33,10 @@ export class ReminderService {
         return collectionData(q, { idField: 'id' }) as Observable<Reminder[]>;
     }
 
-    /** remindAt is optional: reminders without a time are saved without the field. */
+    /**
+     * remindAt is optional: reminders without a time are saved without the field.
+     * notified: false marks a timed reminder as "not sent yet" for the push Cloud Function.
+     */
     async addReminder(workspaceCode: string, text: string, remindAt: Date | null = null) {
         const user = await this.requireAuth();
         const remindersRef = this.getCollection(workspaceCode);
@@ -43,7 +46,7 @@ export class ReminderService {
             completed: false,
             createdAt: serverTimestamp(),
             createdBy: user.uid,
-            ...(remindAt ? { remindAt: Timestamp.fromDate(remindAt) } : {})
+            ...(remindAt ? { remindAt: Timestamp.fromDate(remindAt), notified: false } : {})
         });
     }
 
@@ -57,7 +60,9 @@ export class ReminderService {
         );
 
         await updateDoc(reminderDoc, {
-            remindAt: remindAt ? Timestamp.fromDate(remindAt) : null
+            remindAt: remindAt ? Timestamp.fromDate(remindAt) : null,
+            // New or changed time: send the notification again at the new time.
+            notified: false
         });
     }
 

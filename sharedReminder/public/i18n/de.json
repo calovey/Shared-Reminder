@@ -181,5 +181,15 @@
       "title": "Update",
       "message": "Eine neue Version ist verfügbar. Die App wird neu geladen..."
     }
+  },
+  "push": {
+    "enable": "Benachrichtigungen aktivieren",
+    "working": "Bitte warten...",
+    "enabled": "Benachrichtigungen an",
+    "disable": "Ausschalten",
+    "enabledMessage": "Erinnerungsbenachrichtigungen sind auf diesem Gerät aktiv.",
+    "denied": "Benachrichtigungen sind im Browser blockiert. Erlaube sie für diese Seite in den Browsereinstellungen.",
+    "iosInstall": "Auf dem iPhone die App über Teilen → Zum Home-Bildschirm hinzufügen und von dort öffnen, um Benachrichtigungen zu erhalten.",
+    "error": "Benachrichtigungen konnten nicht aktiviert werden. Bitte versuche es erneut."
   }
 }
