@@ -109,7 +109,42 @@
     </nav>
 
     <!-- Bottom of the sidebar -->
-    <div class="pt-3 border-t border-gray-200/70 dark:border-gray-700/60">
+    <div class="pt-3 space-y-2 border-t border-gray-200/70 dark:border-gray-700/60">
+      <!-- Push notifications on this device -->
+      @switch (pushState$ | async) {
+      @case ('default') {
+      <button (click)="onEnablePush()"
+        class="w-full py-1.5 px-3 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+        </svg>
+        {{ 'push.enable' | transloco }}
+      </button>
+      }
+      @case ('working') {
+      <p class="py-1.5 text-center text-sm text-gray-400">{{ 'push.working' | transloco }}</p>
+      }
+      @case ('enabled') {
+      <div class="flex items-center justify-between gap-2 px-1 text-sm">
+        <span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          {{ 'push.enabled' | transloco }}
+        </span>
+        <button (click)="onDisablePush()" class="text-xs text-gray-400 hover:text-red-500 hover:underline transition-colors">
+          {{ 'push.disable' | transloco }}
+        </button>
+      </div>
+      }
+      @case ('denied') {
+      <p class="px-1 text-xs leading-4 text-gray-500 dark:text-gray-400">{{ 'push.denied' | transloco }}</p>
+      }
+      @case ('ios-install') {
+      <p class="px-1 text-xs leading-4 text-gray-500 dark:text-gray-400">{{ 'push.iosInstall' | transloco }}</p>
+      }
+      }
+
       <button
         (click)="onJoinWithCode()"
         class="w-full py-1.5 px-3 rounded-lg text-sm font-medium text-purple-700 dark:text-purple-300 border border-purple-300/70 dark:border-purple-500/30 hover:bg-purple-50 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-1.5">
@@ -119,6 +154,11 @@
         </svg>
         {{ 'sidebar.joinWithCode' | transloco }}
       </button>
+
+      <!-- App version (package.json), bumped with "npm version patch" before each release -->
+      <p class="pt-2 border-t border-gray-200/70 dark:border-gray-700/60 text-center text-[11px] italic text-gray-400 dark:text-gray-500">
+        {{ 'sidebar.version' | transloco: { version } }}
+      </p>
     </div>
   </div>
 </aside>

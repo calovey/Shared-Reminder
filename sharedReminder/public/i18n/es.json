@@ -105,7 +105,8 @@
     "removeConfirm": "Esta lista se quitará de tu menú. Los recordatorios no se borran; puedes volver a añadirla con el mismo código.",
     "cancel": "Cancelar",
     "removeError": "No se pudo quitar la lista. Inténtalo de nuevo.",
-    "close": "Cerrar menú"
+    "close": "Cerrar menú",
+    "version": "Versión {{version}}"
   },
   "reminders": {
     "newReminder": "Nuevo recordatorio",
@@ -181,5 +182,15 @@
       "title": "Actualización",
       "message": "Hay una nueva versión disponible. Recargando la aplicación..."
     }
+  },
+  "push": {
+    "enable": "Activar notificaciones",
+    "working": "Espera...",
+    "enabled": "Notificaciones activadas",
+    "disable": "Desactivar",
+    "enabledMessage": "Las notificaciones de recordatorios están activadas en este dispositivo.",
+    "denied": "Las notificaciones están bloqueadas en el navegador. Permítelas para este sitio en la configuración del navegador.",
+    "iosInstall": "En iPhone, añade la app con Compartir → Añadir a pantalla de inicio y ábrela desde allí para recibir notificaciones.",
+    "error": "No se pudieron activar las notificaciones. Inténtalo de nuevo."
   }
 }

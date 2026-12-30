@@ -8,4 +8,6 @@ export interface Reminder {
     createdBy?: string | null;
     /** Optional: when to remind. Missing or null = no reminder time. */
     remindAt?: Timestamp | null;
+    /** Set to true by the Cloud Function once the push notification was sent. */
+    notified?: boolean;
 }

@@ -5,6 +5,7 @@ import { Auth, signOut } from '@angular/fire/auth';
 import { Router } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
 import { ThemeService } from '../../../../theme.service';
+import { PushService } from '../../../core/services/pushService';
 import { ShareCodeDialog } from '../../../pages/share-code-dialog/share-code';
 import { LanguageSwitcherComponent } from '../language-switcher/language-switcher';
 
@@ -19,6 +20,7 @@ export class HeaderComponent {
   theme$;
 
   private auth = inject(Auth);
+  private push = inject(PushService);
 
   constructor(
     private _dialog: Dialog,
@@ -50,6 +52,8 @@ export class HeaderComponent {
   async onLogout() {
     try {
       await this._router.navigate(['/login']);
+      // Stop notifications for this account on this device before signing out.
+      await this.push.unregisterOnLogout();
       await signOut(this.auth);
     } catch (error) {
       console.error('Cikis yapilirken hata olustu:', error);

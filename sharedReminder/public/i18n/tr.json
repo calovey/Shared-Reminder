@@ -105,7 +105,8 @@
     "removeConfirm": "Bu liste menünden kaldırılacak. Hatırlatıcılar silinmez; aynı kodla tekrar ekleyebilirsin.",
     "cancel": "Vazgeç",
     "removeError": "Liste kaldırılamadı. Lütfen tekrar dene.",
-    "close": "Menüyü kapat"
+    "close": "Menüyü kapat",
+    "version": "Sürüm {{version}}"
   },
   "reminders": {
     "newReminder": "Yeni Hatırlatıcı",
@@ -181,5 +182,15 @@
       "title": "Güncelleme",
       "message": "Yeni sürüm bulundu. Uygulama yenileniyor..."
     }
+  },
+  "push": {
+    "enable": "Bildirimleri aç",
+    "working": "Bekleniyor...",
+    "enabled": "Bildirimler açık",
+    "disable": "Kapat",
+    "enabledMessage": "Bu cihazda hatırlatıcı bildirimleri açıldı.",
+    "denied": "Bildirimler tarayıcıda engellenmiş. Açmak için tarayıcı ayarlarından bu siteye izin ver.",
+    "iosInstall": "iPhone'da bildirim almak için uygulamayı Paylaş → Ana Ekrana Ekle ile yükleyip oradan aç.",
+    "error": "Bildirimler açılamadı. Lütfen tekrar dene."
   }
 }

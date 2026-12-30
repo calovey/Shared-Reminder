@@ -4,7 +4,9 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
+import { APP_VERSION } from '../../../core/version';
 import { NotificationService } from '../../../core/services/notificationService';
+import { PushService } from '../../../core/services/pushService';
 import { WorkspaceEntry, WorkspaceService } from '../../../core/services/workspaceService';
 import { WorkspaceDialog, WorkspaceDialogMode } from '../../../pages/workspace-dialog/workspace-dialog';
 
@@ -21,6 +23,10 @@ export class SidebarComponent {
 
   workspaces$;
   activeCode$;
+  pushState$;
+
+  /** Shown at the bottom of the sidebar. */
+  readonly version = APP_VERSION;
 
   /** Code of the item whose "remove from list" confirmation is open. */
   confirmRemoveCode: string | null = null;
@@ -35,9 +41,38 @@ export class SidebarComponent {
     private _workspaceService: WorkspaceService,
     private _notification: NotificationService,
     private _transloco: TranslocoService,
+    private _push: PushService,
   ) {
     this.workspaces$ = this._workspaceService.workspaces$;
     this.activeCode$ = this._workspaceService.activeWorkspaceCode$;
+    this.pushState$ = this._push.state$;
+  }
+
+  async onEnablePush() {
+    try {
+      const enabled = await this._push.enable();
+      if (enabled) {
+        this._notification.showSuccess(this._transloco.translate('push.enabledMessage'));
+      }
+    } catch (err) {
+      console.error('Enabling push failed', err);
+      this._notification.showError(`${this._transloco.translate('push.error')} (${this.errorCode(err)})`);
+    }
+  }
+
+  /** Short reason shown in the toast, e.g. "permission-denied" or "messaging/token-subscribe-failed". */
+  private errorCode(err: unknown): string {
+    const e = err as { code?: string; message?: string };
+    return e?.code ?? e?.message?.slice(0, 80) ?? 'unknown';
+  }
+
+  async onDisablePush() {
+    try {
+      await this._push.disable();
+    } catch (err) {
+      console.error(err);
+      this._notification.showError(this._transloco.translate('push.error'));
+    }
   }
 
   onListClick(item: WorkspaceEntry) {
