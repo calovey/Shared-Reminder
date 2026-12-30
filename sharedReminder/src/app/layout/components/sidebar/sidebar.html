@@ -154,6 +154,11 @@
         </svg>
         {{ 'sidebar.joinWithCode' | transloco }}
       </button>
+
+      <!-- App version (package.json), bumped with "npm version patch" before each release -->
+      <p class="pt-2 border-t border-gray-200/70 dark:border-gray-700/60 text-center text-[11px] italic text-gray-400 dark:text-gray-500">
+        {{ 'sidebar.version' | transloco: { version } }}
+      </p>
     </div>
   </div>
 </aside>

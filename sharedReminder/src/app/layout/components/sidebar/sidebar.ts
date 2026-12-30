@@ -4,6 +4,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
+import { APP_VERSION } from '../../../core/version';
 import { NotificationService } from '../../../core/services/notificationService';
 import { PushService } from '../../../core/services/pushService';
 import { WorkspaceEntry, WorkspaceService } from '../../../core/services/workspaceService';
@@ -23,6 +24,9 @@ export class SidebarComponent {
   workspaces$;
   activeCode$;
   pushState$;
+
+  /** Shown at the bottom of the sidebar. */
+  readonly version = APP_VERSION;
 
   /** Code of the item whose "remove from list" confirmation is open. */
   confirmRemoveCode: string | null = null;
