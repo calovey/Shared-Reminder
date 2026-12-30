@@ -39,11 +39,6 @@
                 "glob": "**/*",
                 "input": "public",
                 "output": "/"
-              },
-              {
-                "glob": "firebase-{app,messaging}-compat.js",
-                "input": "node_modules/firebase",
-                "output": "firebase"
               }
             ],
             "styles": [
