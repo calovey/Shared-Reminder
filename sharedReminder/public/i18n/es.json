@@ -104,13 +104,25 @@
     "remove": "Quitar del menú",
     "removeConfirm": "Esta lista se quitará de tu menú. Los recordatorios no se borran; puedes volver a añadirla con el mismo código.",
     "cancel": "Cancelar",
-    "removeError": "No se pudo quitar la lista. Inténtalo de nuevo."
+    "removeError": "No se pudo quitar la lista. Inténtalo de nuevo.",
+    "close": "Cerrar menú"
   },
   "reminders": {
     "newReminder": "Nuevo recordatorio",
     "placeholder": "Escribe tu recordatorio aquí...",
     "add": "Añadir recordatorio",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "time": {
+      "set": "Hora del aviso",
+      "change": "Cambiar hora",
+      "save": "Guardar",
+      "remove": "Quitar",
+      "cancel": "Cancelar",
+      "today": "Hoy {{time}}",
+      "tomorrow": "Mañana {{time}}",
+      "pastError": "No puedes elegir una hora pasada.",
+      "saveError": "No se pudo guardar el recordatorio. Inténtalo de nuevo."
+    }
   },
   "shareCode": {
     "description": "Comparte este código privado para invitar a alguien a tu espacio de trabajo. Solo las personas con este código pueden acceder a tus recordatorios compartidos.",

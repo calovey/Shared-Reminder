@@ -104,13 +104,25 @@
     "remove": "Remove from list",
     "removeConfirm": "This list will be removed from your menu. Reminders are not deleted; you can add it back with the same code.",
     "cancel": "Cancel",
-    "removeError": "Could not remove the list. Please try again."
+    "removeError": "Could not remove the list. Please try again.",
+    "close": "Close menu"
   },
   "reminders": {
     "newReminder": "New Reminder",
     "placeholder": "Type your reminder here...",
     "add": "Add Reminder",
-    "delete": "Delete"
+    "delete": "Delete",
+    "time": {
+      "set": "Reminder time",
+      "change": "Change time",
+      "save": "Save",
+      "remove": "Remove",
+      "cancel": "Cancel",
+      "today": "Today {{time}}",
+      "tomorrow": "Tomorrow {{time}}",
+      "pastError": "You can't pick a time in the past.",
+      "saveError": "Could not save the reminder. Please try again."
+    }
   },
   "shareCode": {
     "description": "Share this private code to invite someone into your workspace. Only people with this code can access your shared reminders.",
