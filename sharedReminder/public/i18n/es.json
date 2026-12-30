@@ -1,0 +1,196 @@
+{
+  "auth": {
+    "fields": {
+      "fullName": "Nombre completo",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña"
+    },
+    "placeholders": {
+      "fullName": "Juan Pérez",
+      "email": "name@mail.com",
+      "password": "********"
+    },
+    "common": {
+      "or": "O",
+      "errors": {
+        "tooManyRequests": "Se hicieron demasiados intentos. Inténtalo de nuevo más tarde."
+      }
+    },
+    "notifications": {
+      "missingField": "Campo faltante",
+      "invalidInput": "Entrada inválida",
+      "weakPassword": "Contraseña débil"
+    },
+    "login": {
+      "title": "Bienvenido",
+      "subtitle": "Inicia sesión en tu cuenta para continuar.",
+      "rememberMe": "Recordarme",
+      "forgotPassword": "¿Olvidaste tu contraseña?",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión...",
+      "noAccount": "¿No tienes una cuenta?",
+      "signUp": "Regístrate",
+      "errorTitle": "Error de inicio de sesión",
+      "success": {
+        "title": "Inicio de sesión exitoso",
+        "message": "Bienvenido de nuevo."
+      },
+      "errors": {
+        "requiredFields": "El correo electrónico y la contraseña son obligatorios.",
+        "failed": "No se pudo iniciar sesión.",
+        "invalidCredential": "Correo electrónico o contraseña inválidos.",
+        "userNotFound": "No se encontró un usuario con este correo electrónico.",
+        "wrongPassword": "La contraseña es incorrecta.",
+        "invalidEmail": "Correo electrónico inválido."
+      }
+    },
+    "register": {
+      "title": "Crea tu cuenta",
+      "subtitle": "Crea tu cuenta rápidamente dentro del mismo diseño.",
+      "submit": "Completar registro",
+      "submitting": "Creando cuenta...",
+      "haveAccount": "¿Ya tienes una cuenta?",
+      "errorTitle": "Registro fallido",
+      "success": {
+        "title": "Registro exitoso",
+        "message": "Tu cuenta ha sido creada."
+      },
+      "errors": {
+        "requiredFields": "Por favor completa todos los campos.",
+        "passwordMismatch": "Las contraseñas no coinciden.",
+        "weakPassword": "La contraseña debe tener al menos 6 caracteres.",
+        "failed": "No se pudo crear la cuenta.",
+        "emailInUse": "Este correo electrónico ya está en uso.",
+        "invalidEmail": "Correo electrónico inválido.",
+        "passwordTooWeak": "La contraseña es demasiado débil."
+      }
+    },
+    "forgotPassword": {
+      "title": "Olvidé mi contraseña",
+      "subtitle": "Introduce tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.",
+      "submit": "Enviar enlace",
+      "submitting": "Enviando...",
+      "backToLogin": "Volver a iniciar sesión",
+      "tryAgain": "Usar otro correo",
+      "remembered": "¿Recordaste tu contraseña?",
+      "errorTitle": "Solicitud fallida",
+      "success": {
+        "title": "Revisa tu correo",
+        "message": "Si existe una cuenta para {{email}}, te hemos enviado un enlace para restablecer la contraseña.",
+        "hint": "¿No lo recibiste? Revisa la carpeta de spam o inténtalo de nuevo en unos minutos."
+      },
+      "errors": {
+        "requiredEmail": "Por favor, introduce tu correo electrónico.",
+        "failed": "No se pudo enviar el enlace."
+      }
+    }
+  },
+  "header": {
+    "title": "Espacio compartido",
+    "menu": "Menú",
+    "toggleTheme": "Cambiar tema",
+    "share": "Compartir",
+    "logout": "Cerrar sesión"
+  },
+  "sidebar": {
+    "newList": "Nueva lista",
+    "joinWithCode": "Unirse con código",
+    "rename": "Renombrar",
+    "renameHint": "Enter: guardar · Esc: cancelar · Déjalo vacío para mostrar el código",
+    "renameError": "No se pudo guardar el nombre. Inténtalo de nuevo.",
+    "remove": "Quitar del menú",
+    "removeConfirm": "Esta lista se quitará de tu menú. Los recordatorios no se borran; puedes volver a añadirla con el mismo código.",
+    "cancel": "Cancelar",
+    "removeError": "No se pudo quitar la lista. Inténtalo de nuevo.",
+    "close": "Cerrar menú",
+    "version": "Versión {{version}}"
+  },
+  "reminders": {
+    "newReminder": "Nuevo recordatorio",
+    "placeholder": "Escribe tu recordatorio aquí...",
+    "add": "Añadir recordatorio",
+    "delete": "Eliminar",
+    "time": {
+      "set": "Hora del aviso",
+      "change": "Cambiar hora",
+      "save": "Guardar",
+      "remove": "Quitar",
+      "cancel": "Cancelar",
+      "today": "Hoy {{time}}",
+      "tomorrow": "Mañana {{time}}",
+      "pastError": "No puedes elegir una hora pasada.",
+      "saveError": "No se pudo guardar el recordatorio. Inténtalo de nuevo."
+    }
+  },
+  "shareCode": {
+    "description": "Comparte este código privado para invitar a alguien a tu espacio de trabajo. Solo las personas con este código pueden acceder a tus recordatorios compartidos.",
+    "close": "Cerrar",
+    "copy": "Copiar código",
+    "copied": "Copiado ✓",
+    "orViaSocial": "O por redes sociales",
+    "generating": "Generando código..."
+  },
+  "workspaceDialog": {
+    "nameLabel": "Nombre de la lista",
+    "optional": "opcional",
+    "cancel": "Cancelar",
+    "create": {
+      "title": "Nueva lista",
+      "description": "Se crea una lista vacía. Comparte su código para invitar a otros.",
+      "namePlaceholder": "p. ej. Compras",
+      "submit": "Crear",
+      "saving": "Creando...",
+      "success": {
+        "title": "Lista creada",
+        "message": "Comparte su código para invitar a otros."
+      },
+      "error": "No se pudo crear la lista. Inténtalo de nuevo."
+    },
+    "join": {
+      "title": "Unirse con código",
+      "description": "Introduce un código que te hayan compartido; su lista se añade a tu menú.",
+      "codeLabel": "Código",
+      "namePlaceholder": "p. ej. Lista de mamá",
+      "submit": "Unirse",
+      "saving": "Uniéndose...",
+      "alreadyInList": "Esta lista ya está en tu menú, se cambió a ella.",
+      "success": {
+        "title": "Te uniste",
+        "message": "La lista {{code}} se añadió a tu menú."
+      },
+      "errors": {
+        "invalid": "Introduce un código válido de 6 caracteres.",
+        "notFound": "No existe ninguna lista con este código.",
+        "generic": "No se pudo unir a la lista. Inténtalo de nuevo."
+      }
+    }
+  },
+  "notifications": {
+    "close": "Cerrar notificación",
+    "titles": {
+      "error": "Error",
+      "success": "Éxito",
+      "info": "Información",
+      "warning": "Advertencia"
+    }
+  },
+  "app": {
+    "update": {
+      "title": "Actualización",
+      "message": "Hay una nueva versión disponible. Recargando la aplicación..."
+    }
+  },
+  "push": {
+    "enable": "Activar notificaciones",
+    "working": "Espera...",
+    "enabled": "Notificaciones activadas",
+    "disable": "Desactivar",
+    "enabledMessage": "Las notificaciones de recordatorios están activadas en este dispositivo.",
+    "denied": "Las notificaciones están bloqueadas en el navegador. Permítelas para este sitio en la configuración del navegador.",
+    "iosInstall": "En iPhone, añade la app con Compartir → Añadir a pantalla de inicio y ábrela desde allí para recibir notificaciones.",
+    "error": "No se pudieron activar las notificaciones. Inténtalo de nuevo."
+  }
+}

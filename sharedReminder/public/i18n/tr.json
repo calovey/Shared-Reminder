@@ -1,0 +1,196 @@
+{
+  "auth": {
+    "fields": {
+      "fullName": "Ad Soyad",
+      "email": "E-posta",
+      "password": "Şifre",
+      "confirmPassword": "Şifre Tekrarı",
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle"
+    },
+    "placeholders": {
+      "fullName": "Ad Soyad",
+      "email": "isim@mail.com",
+      "password": "********"
+    },
+    "common": {
+      "or": "VEYA",
+      "errors": {
+        "tooManyRequests": "Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin."
+      }
+    },
+    "notifications": {
+      "missingField": "Eksik Alan",
+      "invalidInput": "Hatalı Giriş",
+      "weakPassword": "Zayıf Şifre"
+    },
+    "login": {
+      "title": "Hoş Geldiniz",
+      "subtitle": "Devam etmek için hesabınıza giriş yapın.",
+      "rememberMe": "Beni hatırla",
+      "forgotPassword": "Şifremi unuttum?",
+      "submit": "Giriş Yap",
+      "submitting": "Giriş Yapılıyor...",
+      "noAccount": "Hesabınız yok mu?",
+      "signUp": "Kayıt Ol",
+      "errorTitle": "Giriş Başarısız",
+      "success": {
+        "title": "Giriş Başarılı",
+        "message": "Tekrar hoş geldiniz."
+      },
+      "errors": {
+        "requiredFields": "E-posta ve şifre zorunludur.",
+        "failed": "Giriş yapılamadı.",
+        "invalidCredential": "Geçersiz e-posta adresi veya şifre.",
+        "userNotFound": "Bu e-posta ile kayıtlı kullanıcı bulunamadı.",
+        "wrongPassword": "Şifre hatalı.",
+        "invalidEmail": "Geçersiz e-posta adresi."
+      }
+    },
+    "register": {
+      "title": "Hesabınızı Oluşturun",
+      "subtitle": "Hızlıca hesabınızı oluşturun.",
+      "submit": "Kaydı Tamamla",
+      "submitting": "Hesap Oluşturuluyor...",
+      "haveAccount": "Zaten bir hesabınız var mı?",
+      "errorTitle": "Kayıt Başarısız",
+      "success": {
+        "title": "Kayıt Başarılı",
+        "message": "Hesabınız başarıyla oluşturuldu."
+      },
+      "errors": {
+        "requiredFields": "Lütfen tüm alanları doldurun.",
+        "passwordMismatch": "Şifreler eşleşmiyor.",
+        "weakPassword": "Şifre en az 6 karakter olmalıdır.",
+        "failed": "Kayıt oluşturulamadı.",
+        "emailInUse": "Bu e-posta adresi zaten kullanımda.",
+        "invalidEmail": "Geçersiz e-posta adresi.",
+        "passwordTooWeak": "Şifre çok zayıf."
+      }
+    },
+    "forgotPassword": {
+      "title": "Şifremi Unuttum",
+      "subtitle": "E-posta adresini gir, şifreni sıfırlaman için bir bağlantı gönderelim.",
+      "submit": "Sıfırlama Bağlantısı Gönder",
+      "submitting": "Gönderiliyor...",
+      "backToLogin": "Girişe Dön",
+      "tryAgain": "Farklı bir e-posta kullan",
+      "remembered": "Şifreni hatırladın mı?",
+      "errorTitle": "İstek Başarısız",
+      "success": {
+        "title": "E-postanı Kontrol Et",
+        "message": "{{email}} adresine kayıtlı bir hesap varsa şifre sıfırlama bağlantısı gönderdik.",
+        "hint": "Gelmedi mi? Spam klasörüne bak ya da birkaç dakika sonra tekrar dene."
+      },
+      "errors": {
+        "requiredEmail": "Lütfen e-posta adresini gir.",
+        "failed": "Sıfırlama bağlantısı gönderilemedi."
+      }
+    }
+  },
+  "header": {
+    "title": "Ortak Çalışma Alanı",
+    "menu": "Menü",
+    "toggleTheme": "Temayı değiştir",
+    "share": "Paylaş",
+    "logout": "Çıkış Yap"
+  },
+  "sidebar": {
+    "newList": "Yeni Liste",
+    "joinWithCode": "Kodla Katıl",
+    "rename": "Yeniden adlandır",
+    "renameHint": "Enter: kaydet · Esc: vazgeç · Boş bırakırsan kod görünür",
+    "renameError": "İsim kaydedilemedi. Lütfen tekrar dene.",
+    "remove": "Listeden kaldır",
+    "removeConfirm": "Bu liste menünden kaldırılacak. Hatırlatıcılar silinmez; aynı kodla tekrar ekleyebilirsin.",
+    "cancel": "Vazgeç",
+    "removeError": "Liste kaldırılamadı. Lütfen tekrar dene.",
+    "close": "Menüyü kapat",
+    "version": "Sürüm {{version}}"
+  },
+  "reminders": {
+    "newReminder": "Yeni Hatırlatıcı",
+    "placeholder": "Hatırlatıcını buraya yaz...",
+    "add": "Hatırlatıcı Ekle",
+    "delete": "Sil",
+    "time": {
+      "set": "Hatırlatma zamanı",
+      "change": "Zamanı değiştir",
+      "save": "Kaydet",
+      "remove": "Kaldır",
+      "cancel": "Vazgeç",
+      "today": "Bugün {{time}}",
+      "tomorrow": "Yarın {{time}}",
+      "pastError": "Geçmiş bir zaman seçemezsin.",
+      "saveError": "Hatırlatıcı kaydedilemedi. Lütfen tekrar dene."
+    }
+  },
+  "shareCode": {
+    "description": "Birini çalışma alanına davet etmek için bu özel kodu paylaş. Paylaşılan hatırlatıcılarına yalnızca bu koda sahip kişiler erişebilir.",
+    "close": "Kapat",
+    "copy": "Kodu Kopyala",
+    "copied": "Kopyalandı ✓",
+    "orViaSocial": "Veya sosyal medyada",
+    "generating": "Kod oluşturuluyor..."
+  },
+  "workspaceDialog": {
+    "nameLabel": "Liste adı",
+    "optional": "isteğe bağlı",
+    "cancel": "Vazgeç",
+    "create": {
+      "title": "Yeni liste",
+      "description": "Boş bir liste oluşturulur. Kodunu paylaşarak başkalarını davet edebilirsin.",
+      "namePlaceholder": "Örn. Alışveriş",
+      "submit": "Oluştur",
+      "saving": "Oluşturuluyor...",
+      "success": {
+        "title": "Liste oluşturuldu",
+        "message": "Başkalarını davet etmek için kodunu paylaş."
+      },
+      "error": "Liste oluşturulamadı. Lütfen tekrar dene."
+    },
+    "join": {
+      "title": "Kodla katıl",
+      "description": "Birinin paylaştığı kodu gir; listesi sol menüne eklenir.",
+      "codeLabel": "Kod",
+      "namePlaceholder": "Örn. Annemin listesi",
+      "submit": "Katıl",
+      "saving": "Katılınıyor...",
+      "alreadyInList": "Bu liste zaten menünde, ona geçildi.",
+      "success": {
+        "title": "Katıldın",
+        "message": "{{code}} listesi menüne eklendi."
+      },
+      "errors": {
+        "invalid": "6 karakterlik geçerli bir kod gir.",
+        "notFound": "Bu koda ait bir liste bulunamadı.",
+        "generic": "Listeye katılınamadı. Lütfen tekrar dene."
+      }
+    }
+  },
+  "notifications": {
+    "close": "Bildirimi kapat",
+    "titles": {
+      "error": "Hata",
+      "success": "Başarılı",
+      "info": "Bilgi",
+      "warning": "Uyarı"
+    }
+  },
+  "app": {
+    "update": {
+      "title": "Güncelleme",
+      "message": "Yeni sürüm bulundu. Uygulama yenileniyor..."
+    }
+  },
+  "push": {
+    "enable": "Bildirimleri aç",
+    "working": "Bekleniyor...",
+    "enabled": "Bildirimler açık",
+    "disable": "Kapat",
+    "enabledMessage": "Bu cihazda hatırlatıcı bildirimleri açıldı.",
+    "denied": "Bildirimler tarayıcıda engellenmiş. Açmak için tarayıcı ayarlarından bu siteye izin ver.",
+    "iosInstall": "iPhone'da bildirim almak için uygulamayı Paylaş → Ana Ekrana Ekle ile yükleyip oradan aç.",
+    "error": "Bildirimler açılamadı. Lütfen tekrar dene."
+  }
+}

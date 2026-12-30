@@ -1,0 +1,196 @@
+{
+  "auth": {
+    "fields": {
+      "fullName": "Full Name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "placeholders": {
+      "fullName": "John Doe",
+      "email": "name@mail.com",
+      "password": "********"
+    },
+    "common": {
+      "or": "OR",
+      "errors": {
+        "tooManyRequests": "Too many attempts were made. Please try again later."
+      }
+    },
+    "notifications": {
+      "missingField": "Missing Field",
+      "invalidInput": "Invalid Input",
+      "weakPassword": "Weak Password"
+    },
+    "login": {
+      "title": "Welcome",
+      "subtitle": "Sign in to your account to continue.",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign In",
+      "submitting": "Signing In...",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign Up",
+      "errorTitle": "Login Failed",
+      "success": {
+        "title": "Login Successful",
+        "message": "Welcome back."
+      },
+      "errors": {
+        "requiredFields": "Email and password are required.",
+        "failed": "Unable to sign in.",
+        "invalidCredential": "Invalid email address or password.",
+        "userNotFound": "No user was found with this email.",
+        "wrongPassword": "The password is incorrect.",
+        "invalidEmail": "Invalid email address."
+      }
+    },
+    "register": {
+      "title": "Create Your Account",
+      "subtitle": "Create your account quickly within the same design.",
+      "submit": "Complete Registration",
+      "submitting": "Creating Account...",
+      "haveAccount": "Already have an account?",
+      "errorTitle": "Registration Failed",
+      "success": {
+        "title": "Registration Successful",
+        "message": "Your account has been created."
+      },
+      "errors": {
+        "requiredFields": "Please fill in all fields.",
+        "passwordMismatch": "Passwords do not match.",
+        "weakPassword": "Password must be at least 6 characters.",
+        "failed": "Unable to create account.",
+        "emailInUse": "This email is already in use.",
+        "invalidEmail": "Invalid email address.",
+        "passwordTooWeak": "Password is too weak."
+      }
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "subtitle": "Enter your email address and we'll send you a link to reset your password.",
+      "submit": "Send Reset Link",
+      "submitting": "Sending...",
+      "backToLogin": "Back to Sign In",
+      "tryAgain": "Use a different email",
+      "remembered": "Remembered your password?",
+      "errorTitle": "Request Failed",
+      "success": {
+        "title": "Check Your Email",
+        "message": "If an account exists for {{email}}, we've sent a password reset link.",
+        "hint": "Didn't get it? Check your spam folder or try again in a few minutes."
+      },
+      "errors": {
+        "requiredEmail": "Please enter your email address.",
+        "failed": "The reset link could not be sent."
+      }
+    }
+  },
+  "header": {
+    "title": "Shared Workspace",
+    "menu": "Menu",
+    "toggleTheme": "Toggle theme",
+    "share": "Share",
+    "logout": "Log Out"
+  },
+  "sidebar": {
+    "newList": "New List",
+    "joinWithCode": "Join with Code",
+    "rename": "Rename",
+    "renameHint": "Enter: save · Esc: cancel · Leave empty to show the code",
+    "renameError": "Could not save the name. Please try again.",
+    "remove": "Remove from list",
+    "removeConfirm": "This list will be removed from your menu. Reminders are not deleted; you can add it back with the same code.",
+    "cancel": "Cancel",
+    "removeError": "Could not remove the list. Please try again.",
+    "close": "Close menu",
+    "version": "Version {{version}}"
+  },
+  "reminders": {
+    "newReminder": "New Reminder",
+    "placeholder": "Type your reminder here...",
+    "add": "Add Reminder",
+    "delete": "Delete",
+    "time": {
+      "set": "Reminder time",
+      "change": "Change time",
+      "save": "Save",
+      "remove": "Remove",
+      "cancel": "Cancel",
+      "today": "Today {{time}}",
+      "tomorrow": "Tomorrow {{time}}",
+      "pastError": "You can't pick a time in the past.",
+      "saveError": "Could not save the reminder. Please try again."
+    }
+  },
+  "shareCode": {
+    "description": "Share this private code to invite someone into your workspace. Only people with this code can access your shared reminders.",
+    "close": "Close",
+    "copy": "Copy Code",
+    "copied": "Copied ✓",
+    "orViaSocial": "Or via social",
+    "generating": "Generating code..."
+  },
+  "workspaceDialog": {
+    "nameLabel": "List name",
+    "optional": "optional",
+    "cancel": "Cancel",
+    "create": {
+      "title": "New list",
+      "description": "An empty list is created. Share its code to invite others.",
+      "namePlaceholder": "e.g. Shopping",
+      "submit": "Create",
+      "saving": "Creating...",
+      "success": {
+        "title": "List created",
+        "message": "Share its code to invite others."
+      },
+      "error": "Could not create the list. Please try again."
+    },
+    "join": {
+      "title": "Join with code",
+      "description": "Enter a code someone shared with you; their list is added to your menu.",
+      "codeLabel": "Code",
+      "namePlaceholder": "e.g. Mom's list",
+      "submit": "Join",
+      "saving": "Joining...",
+      "alreadyInList": "This list is already in your menu, switched to it.",
+      "success": {
+        "title": "Joined",
+        "message": "List {{code}} was added to your menu."
+      },
+      "errors": {
+        "invalid": "Enter a valid 6-character code.",
+        "notFound": "No list found with this code.",
+        "generic": "Could not join the list. Please try again."
+      }
+    }
+  },
+  "notifications": {
+    "close": "Close notification",
+    "titles": {
+      "error": "Error",
+      "success": "Success",
+      "info": "Info",
+      "warning": "Warning"
+    }
+  },
+  "app": {
+    "update": {
+      "title": "Update",
+      "message": "A new version is available. Reloading the app..."
+    }
+  },
+  "push": {
+    "enable": "Turn on notifications",
+    "working": "Please wait...",
+    "enabled": "Notifications on",
+    "disable": "Turn off",
+    "enabledMessage": "Reminder notifications are on for this device.",
+    "denied": "Notifications are blocked in your browser. Allow them for this site in the browser settings.",
+    "iosInstall": "On iPhone, add the app with Share → Add to Home Screen and open it from there to get notifications.",
+    "error": "Could not turn on notifications. Please try again."
+  }
+}
