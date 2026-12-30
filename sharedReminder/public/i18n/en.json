@@ -93,7 +93,12 @@
     "menu": "Menu",
     "toggleTheme": "Toggle theme",
     "share": "Share",
-    "logout": "Log Out"
+    "logout": "Log Out",
+    "logoutConfirm": {
+      "title": "Log out?",
+      "message": "You will be logged out on this device, and reminder notifications will stop here.",
+      "cancel": "Cancel"
+    }
   },
   "sidebar": {
     "newList": "New List",
