@@ -269,4 +269,4 @@ FullStack Developer
 
 ## 📄 License
 
-This project is for educational and portfolio purposes.
+This project is licensed under the [MIT License](LICENSE).
