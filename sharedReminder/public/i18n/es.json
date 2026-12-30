@@ -93,7 +93,12 @@
     "menu": "Menú",
     "toggleTheme": "Cambiar tema",
     "share": "Compartir",
-    "logout": "Cerrar sesión"
+    "logout": "Cerrar sesión",
+    "logoutConfirm": {
+      "title": "¿Cerrar sesión?",
+      "message": "Se cerrará tu sesión en este dispositivo y dejarás de recibir aquí las notificaciones de recordatorios.",
+      "cancel": "Cancelar"
+    }
   },
   "sidebar": {
     "newList": "Nueva lista",

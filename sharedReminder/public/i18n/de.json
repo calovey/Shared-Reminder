@@ -93,7 +93,12 @@
     "menu": "Menü",
     "toggleTheme": "Design wechseln",
     "share": "Teilen",
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "logoutConfirm": {
+      "title": "Abmelden?",
+      "message": "Du wirst auf diesem Gerät abgemeldet und erhältst hier keine Erinnerungen mehr.",
+      "cancel": "Abbrechen"
+    }
   },
   "sidebar": {
     "newList": "Neue Liste",
