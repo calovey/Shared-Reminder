@@ -4,9 +4,11 @@ import { Component, EventEmitter, inject, Output } from '@angular/core';
 import { Auth, signOut } from '@angular/fire/auth';
 import { Router } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
+import { firstValueFrom } from 'rxjs';
 import { ThemeService } from '../../../../theme.service';
 import { LOGGING_OUT } from '../../../auth.guard';
 import { PushService } from '../../../core/services/pushService';
+import { ConfirmDialog, ConfirmDialogData } from '../../../pages/confirm-dialog/confirm-dialog';
 import { ShareCodeDialog } from '../../../pages/share-code-dialog/share-code';
 import { LanguageSwitcherComponent } from '../language-switcher/language-switcher';
 
@@ -51,6 +53,20 @@ export class HeaderComponent {
   }
 
   async onLogout() {
+    const confirmRef = this._dialog.open<boolean, ConfirmDialogData>(ConfirmDialog, {
+      data: {
+        title: 'header.logoutConfirm.title',
+        message: 'header.logoutConfirm.message',
+        confirm: 'header.logout',
+        cancel: 'header.logoutConfirm.cancel',
+      },
+      role: 'alertdialog',
+      ariaLabelledBy: 'confirm-dialog-title',
+      backdropClass: 'bg-black/40',
+    });
+
+    if (!(await firstValueFrom(confirmRef.closed))) return;
+
     try {
       await this._router.navigate(['/login'], { state: { [LOGGING_OUT]: true } });
       // Stop notifications for this account on this device before signing out.
