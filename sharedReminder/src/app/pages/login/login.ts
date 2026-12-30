@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Auth, signInWithEmailAndPassword } from '@angular/fire/auth';
+import { browserSessionPersistence, indexedDBLocalPersistence, setPersistence } from 'firebase/auth';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
@@ -43,6 +44,9 @@ export class LoginComponent {
     this.errorMessage = '';
 
     try {
+      // "Remember me": stay signed in on this device until "Log out".
+      // Otherwise the session ends when the browser tab or the installed app is closed.
+      await setPersistence(this.auth, this.rememberMe ? indexedDBLocalPersistence : browserSessionPersistence);
       await signInWithEmailAndPassword(this.auth, this.email, this.password);
       this.notification.showSuccess(this.t('auth.login.success.message'), this.t('auth.login.success.title'));
       this._router.navigate(['/app']);

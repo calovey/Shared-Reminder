@@ -30,8 +30,9 @@ self.addEventListener('push', (event) => {
 
   const options = {
     body: data.body || notification.body || '',
-    icon: '/assets/icons/icon-192x192.png',
-    badge: '/assets/icons/icon-96x96.png',
+    icon: '/assets/favicons/icon-192x192.png',
+    // Android status bar: white silhouette of the logo.
+    badge: '/assets/favicons/notification-badge-96x96.png',
     data: { link: data.link || '/app' },
   };
   if (data.tag) options.tag = data.tag;
