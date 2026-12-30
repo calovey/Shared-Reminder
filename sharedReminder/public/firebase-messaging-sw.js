@@ -1,15 +1,46 @@
 /*
- * Firebase Cloud Messaging service worker.
- * Shows reminder notifications while the app is closed or in the background.
+ * Push service worker for reminder notifications.
  *
  * PushService registers this file with its own scope
  * (/firebase-cloud-messaging-push-scope), so it does not clash with
  * Angular's ngsw-worker.js, which controls the app at "/".
  *
- * The server sends data-only messages: { title, body, link, tag }.
+ * The server sends FCM data-only messages: { title, body, link, tag }.
+ *
+ * Pushes are handled here directly instead of with the Firebase SDK: the SDK
+ * shows nothing while the app is open, and Safari on iPhone cancels the push
+ * subscription when a push does not show a notification. So every push
+ * shows a notification, whether the app is open or not.
  */
 
-// Our click handler goes first, before the Firebase scripts add their own.
+// A new version takes over right away instead of waiting.
+self.addEventListener('install', () => self.skipWaiting());
+
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch {
+    // Not JSON: still show a notification (required on iPhone).
+  }
+
+  const data = payload.data || {};
+  // "notification" part: e.g. test messages from the Firebase Console.
+  const notification = payload.notification || {};
+
+  const options = {
+    body: data.body || notification.body || '',
+    icon: '/assets/icons/icon-192x192.png',
+    badge: '/assets/icons/icon-96x96.png',
+    data: { link: data.link || '/app' },
+  };
+  if (data.tag) options.tag = data.tag;
+
+  event.waitUntil(
+    self.registration.showNotification(data.title || notification.title || 'Shared Reminder', options),
+  );
+});
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
 
@@ -29,35 +60,4 @@ self.addEventListener('notificationclick', (event) => {
 
     await clients.openWindow(url);
   })());
-});
-
-importScripts('/firebase/firebase-app-compat.js', '/firebase/firebase-messaging-compat.js');
-
-// Public web config (same values as src/environments/environment.ts).
-firebase.initializeApp({
-  apiKey: 'AIzaSyCWqKBcqf3fdl8ROzG8SWevRdwL63VLZXM',
-  authDomain: 'shared-reminder-2e141.firebaseapp.com',
-  projectId: 'shared-reminder-2e141',
-  storageBucket: 'shared-reminder-2e141.firebasestorage.app',
-  messagingSenderId: '211919831139',
-  appId: '1:211919831139:web:201a69dad86515c06ff856',
-});
-
-const messaging = firebase.messaging();
-
-messaging.onBackgroundMessage((payload) => {
-  // Messages with a "notification" part (e.g. test messages from the Firebase
-  // Console) are already shown by the Firebase SDK: do not show them twice.
-  if (payload.notification) return;
-
-  const data = payload.data || {};
-
-  return self.registration.showNotification(data.title || 'Shared Reminder', {
-    body: data.body || '',
-    icon: '/assets/icons/icon-192x192.png',
-    badge: '/assets/icons/icon-96x96.png',
-    // One notification per reminder: a repeat replaces the old one.
-    tag: data.tag || undefined,
-    data: { link: data.link || '/app' },
-  });
 });

@@ -106,6 +106,11 @@ async function sendReminder(snap, cache) {
 
             sent += response.successCount;
 
+            const errors = response.responses.filter((r) => !r.success).map((r) => r.error?.code);
+            if (errors.length > 0) {
+                logger.warn('Some devices did not get the reminder', { path: snap.ref.path, uid, errors });
+            }
+
             await Promise.all(
                 response.responses.map((result, i) => {
                     if (result.success || !DEAD_TOKEN_ERRORS.has(result.error?.code)) return null;

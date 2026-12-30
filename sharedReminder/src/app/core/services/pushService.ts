@@ -4,10 +4,9 @@ import { Auth } from '@angular/fire/auth';
 import { Firestore } from '@angular/fire/firestore';
 import { Router } from '@angular/router';
 import { deleteDoc, doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { deleteToken, getMessaging, getToken, isSupported, Messaging, onMessage } from 'firebase/messaging';
+import { deleteToken, getMessaging, getToken, isSupported, Messaging } from 'firebase/messaging';
 import { BehaviorSubject } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { NotificationService } from './notificationService';
 
 /**
  * - unsupported: this browser cannot receive web push
@@ -40,7 +39,6 @@ export class PushService {
     private readonly firestore = inject(Firestore);
     private readonly zone = inject(NgZone);
     private readonly router = inject(Router);
-    private readonly notification = inject(NotificationService);
 
     private readonly stateSubject = new BehaviorSubject<PushState>('unsupported');
     readonly state$ = this.stateSubject.asObservable();
@@ -211,20 +209,13 @@ export class PushService {
         });
     }
 
+    /**
+     * Used only to get and delete the device token. Incoming pushes are shown by
+     * firebase-messaging-sw.js, also while the app is open (iPhone requires a
+     * notification for every push).
+     */
     private getMessaging(): Messaging {
-        if (!this.messaging) {
-            this.messaging = getMessaging(this.app);
-
-            // App open and visible: the service worker does not show a system
-            // notification, so show the reminder as an in-app toast instead.
-            onMessage(this.messaging, (payload) => {
-                const data = payload.data ?? {};
-                const title = data['title'] ?? payload.notification?.title;
-                const body = data['body'] ?? payload.notification?.body ?? '';
-                this.zone.run(() => this.notification.showInfo(body, title));
-            });
-        }
-
+        this.messaging ??= getMessaging(this.app);
         return this.messaging;
     }
 
