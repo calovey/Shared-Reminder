@@ -22,6 +22,16 @@
 
 
 
+// iPhone/iPad: Safari zooms in when an input with text smaller than 16px is
+// focused, and the page stays zoomed afterwards (e.g. after logging in).
+// Only on iOS (-webkit-touch-callout exists only there), small inputs get 16px;
+// pinch zoom keeps working and other devices keep the compact design.
+@supports (-webkit-touch-callout: none) {
+    :is(input, select, textarea):not(.text-lg, .text-xl, .text-2xl) {
+        font-size: 16px;
+    }
+}
+
 .html,
 body {
     font-family: "Funnel Display", sans-serif;
