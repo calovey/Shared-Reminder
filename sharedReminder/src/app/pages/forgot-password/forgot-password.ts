@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Auth, sendPasswordResetEmail } from '@angular/fire/auth';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +9,7 @@ import { Icon } from '../../shared/icon/icon';
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslocoModule, Icon],
+  imports: [FormsModule, RouterLink, TranslocoModule, Icon],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.scss',
 })

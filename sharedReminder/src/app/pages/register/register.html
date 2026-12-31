@@ -4,9 +4,11 @@
 </div>
 
 <form class="space-y-4" (ngSubmit)="register()">
-    <div *ngIf="errorMessage" class="mb-4 text-sm text-red-500 text-center">
-        {{ errorMessage }}
-    </div>
+    @if (errorMessage) {
+        <div class="mb-4 text-sm text-red-500 text-center">
+            {{ errorMessage }}
+        </div>
+    }
 
     <div>
         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ 'auth.fields.fullName' | transloco }}</label>
@@ -56,8 +58,11 @@
 
     <button type="submit" [disabled]="loading"
         class="w-full py-2.5 px-4 mt-4 text-sm bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-700 hover:to-fuchsia-700 text-white font-semibold rounded-lg shadow-md shadow-indigo-500/20 transition-colors disabled:opacity-50">
-        <span *ngIf="!loading">{{ 'auth.register.submit' | transloco }}</span>
-        <span *ngIf="loading">{{ 'auth.register.submitting' | transloco }}</span>
+        @if (loading) {
+            <span>{{ 'auth.register.submitting' | transloco }}</span>
+        } @else {
+            <span>{{ 'auth.register.submit' | transloco }}</span>
+        }
     </button>
 </form>
 
