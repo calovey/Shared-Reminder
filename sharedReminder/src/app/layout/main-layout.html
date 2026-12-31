@@ -3,10 +3,12 @@
   <app-header (menuClick)="toggleSidebar()"></app-header>
 
   <div class="flex relative">
-    <div *ngIf="sidebarOpen"
-      class="fixed inset-0 bg-black/30 dark:bg-black/60 backdrop-blur-sm z-[55] lg:hidden transition-opacity"
-      (click)="toggleSidebar()">
-    </div>
+    @if (sidebarOpen) {
+      <div
+        class="fixed inset-0 bg-black/30 dark:bg-black/60 backdrop-blur-sm z-[55] lg:hidden transition-opacity"
+        (click)="toggleSidebar()">
+      </div>
+    }
 
     <app-sidebar [isOpen]="sidebarOpen" (closeMenu)="closeSidebar()">
     </app-sidebar>
