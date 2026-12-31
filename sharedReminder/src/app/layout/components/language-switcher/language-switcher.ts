@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, Input, inject } from '@angular/core';
+import { Component, HostListener, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { Icon } from '../../../shared/icon/icon';
 
@@ -15,6 +15,7 @@ type LanguageOption = {
   standalone: true,
   imports: [CommonModule, Icon],
   templateUrl: './language-switcher.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './language-switcher.scss',
 })
 export class LanguageSwitcherComponent {

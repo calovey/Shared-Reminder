@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
@@ -14,6 +14,7 @@ import { WorkspaceService } from '../../core/services/workspace-service';
   selector: 'app-reminder-list',
   imports: [CommonModule, FormsModule, TranslocoModule],
   templateUrl: './reminder-list.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './reminder-list.scss',
 })
 export class ReminderListComponent implements OnInit, OnDestroy {

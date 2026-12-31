@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode, inject, provideAppInitializer } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection, provideBrowserGlobalErrorListeners, isDevMode, inject, provideAppInitializer } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -13,8 +13,7 @@ import {
   browserLocalPersistence,
   browserSessionPersistence,
 } from '@angular/fire/auth';
-import { provideFirestore, getFirestore } from '@angular/fire/firestore';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { provideTransloco, TranslocoService } from '@jsverse/transloco';
 
@@ -37,9 +36,10 @@ function initLanguage() {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // Angular is zoneless by default since v21; the components still rely on zone.js.
+    provideZoneChangeDetection(),
     provideRouter(routes),
     provideFirebaseApp(() => initializeApp(environment.firebase)),
-    provideFirestore(() => getFirestore()),
     // Not getAuth(): it also sets up popup/redirect sign-in, which on mobile and Safari loads
     // a Google iframe (and its third-party cookies) on every start. Google/Apple sign-in will
     // need browserPopupRedirectResolver, passed to signInWithPopup() itself.
@@ -54,7 +54,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideAppInitializer(initTheme),
     provideAppInitializer(initLanguage),
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     provideTransloco({
       config: {
         availableLangs,

@@ -67,7 +67,7 @@ This project is a Progressive Web App (PWA) that lets two or more users share **
 
 ## 🧱 Tech Stack
 
-* **Frontend:** Angular 20 (standalone components)
+* **Frontend:** Angular 22 (standalone components)
 * **PWA:** Angular Service Worker
 * **Backend / Realtime DB:** Firebase Firestore
 * **Authentication:** Firebase Auth (email & password)

@@ -7,6 +7,10 @@ import { map, take } from 'rxjs/operators';
 export const LOGGING_OUT = 'loggingOut';
 
 export const authGuard: CanActivateFn = () => {
+  // Start downloading the app while the sign-in is being checked, not after it.
+  import('./layout/main-layout').catch(() => undefined);
+  import('./pages/reminder-list/reminder-list').catch(() => undefined);
+
   const auth = inject(Auth);
   const router = inject(Router);
 
