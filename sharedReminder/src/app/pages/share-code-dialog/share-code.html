@@ -36,20 +36,20 @@
                                 <button type="button" (click)="shareNatively()"
                                     [attr.aria-label]="'shareCode.share' | transloco" [title]="'shareCode.share' | transloco"
                                     class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-purple-500 transition-colors">
-                                    <i class="fa-solid fa-arrow-up-from-bracket text-lg"></i>
+                                    <app-icon name="arrow-up-from-bracket" class="text-lg" />
                                 </button>
                             </li>
                         }
                         <li>
                             <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"
                                 class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-green-500 transition-colors">
-                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <app-icon name="whatsapp" class="text-lg" />
                             </a>
                         </li>
                         <li>
                             <a [href]="telegramUrl" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"
                                 class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-blue-500 transition-colors">
-                                <i class="fa-brands fa-telegram text-lg"></i>
+                                <app-icon name="telegram" class="text-lg" />
                             </a>
                         </li>
                     </ul>

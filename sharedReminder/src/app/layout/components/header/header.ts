@@ -5,9 +5,9 @@ import { Auth, signOut } from '@angular/fire/auth';
 import { Router } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
-import { ThemeService } from '../../../../theme.service';
-import { LOGGING_OUT } from '../../../auth.guard';
-import { PushService } from '../../../core/services/pushService';
+import { ThemeService } from '../../../core/services/theme-service';
+import { LOGGING_OUT } from '../../../auth-guard';
+import { PushService } from '../../../core/services/push-service';
 import { ConfirmDialog, ConfirmDialogData } from '../../../pages/confirm-dialog/confirm-dialog';
 import { ShareCodeDialog } from '../../../pages/share-code-dialog/share-code';
 import { LanguageSwitcherComponent } from '../language-switcher/language-switcher';
@@ -45,9 +45,6 @@ export class HeaderComponent {
 
   onShare() {
     this._dialog.open(ShareCodeDialog, {
-      data: {
-        url: window.location.href,
-      },
       backdropClass: 'bg-black/40',
     });
   }

@@ -3,8 +3,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, Inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { NotificationService } from '../../core/services/notificationService';
-import { WorkspaceJoinError, WorkspaceService } from '../../core/services/workspaceService';
+import { NotificationService } from '../../core/services/notification-service';
+import { WorkspaceJoinError, WorkspaceService } from '../../core/services/workspace-service';
 
 export type WorkspaceDialogMode = 'create' | 'join';
 

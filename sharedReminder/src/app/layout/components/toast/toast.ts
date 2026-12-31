@@ -1,7 +1,7 @@
 import { AsyncPipe, CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { NotificationService } from '../../../core/services/notificationService';
+import { NotificationService } from '../../../core/services/notification-service';
 
 @Component({
   selector: 'app-toast',

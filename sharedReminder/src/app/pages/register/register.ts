@@ -6,12 +6,13 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { NotificationService } from '../../core/services/notificationService';
+import { NotificationService } from '../../core/services/notification-service';
+import { Icon } from '../../shared/icon/icon';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslocoModule],
+  imports: [CommonModule, FormsModule, RouterLink, TranslocoModule, Icon],
   templateUrl: './register.html',
   styleUrl: './register.scss',
 })

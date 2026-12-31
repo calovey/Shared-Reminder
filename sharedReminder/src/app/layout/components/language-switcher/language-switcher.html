@@ -6,7 +6,7 @@
       <img [src]="selectedLanguage.icon" [alt]="selectedLanguage.label" class="h-5 w-5 rounded-full object-cover" />
       <span>{{ selectedLanguage.shortLabel }}</span>
     </span>
-    <i class="fa-solid fa-chevron-down text-[10px] text-gray-400 transition-transform" [class.rotate-180]="isOpen"></i>
+    <app-icon name="chevron-down" class="text-[10px] text-gray-400 transition-transform" [class.rotate-180]="isOpen" />
   </button>
 
   <div *ngIf="isOpen"
