@@ -135,7 +135,9 @@
     "close": "Schließen",
     "copy": "Code kopieren",
     "copied": "Kopiert ✓",
-    "orViaSocial": "Oder über soziale Medien",
+    "orShareVia": "Oder teilen über",
+    "share": "Teilen",
+    "message": "Tritt meiner Erinnerungsliste bei Shared Reminder bei! Code: {{code}}",
     "generating": "Code wird erstellt..."
   },
   "workspaceDialog": {
