@@ -1,33 +1,14 @@
 import { inject, Injectable } from "@angular/core";
 import { Translation, TranslocoLoader } from "@jsverse/transloco";
 import { HttpClient } from "@angular/common/http";
-import { catchError, forkJoin, map, of } from "rxjs";
-
-const fallbackLangOrder = ['tr', 'en', 'es', 'de'];
 
 @Injectable({ providedIn: 'root' })
 export class TranslocoHttpLoader implements TranslocoLoader {
     private http = inject(HttpClient);
 
+    // Only the requested language is downloaded. If that fails, Transloco itself
+    // tries `fallbackLang`, so errors must not be caught here.
     getTranslation(lang: string) {
-        const langsToTry = [
-            ...fallbackLangOrder.filter((fallbackLang) => fallbackLang !== lang),
-            lang,
-        ];
-
-        return forkJoin(
-            langsToTry.map((langToLoad) =>
-                this.http.get<Translation>(`/i18n/${langToLoad}.json`).pipe(
-                    catchError(() => of({})),
-                ),
-            ),
-        ).pipe(
-            map((translations) =>
-                translations.reduce<Translation>(
-                    (merged, translation) => ({ ...merged, ...translation }),
-                    {},
-                ),
-            ),
-        );
+        return this.http.get<Translation>(`/i18n/${lang}.json`);
     }
 }
