@@ -135,7 +135,9 @@
     "close": "Kapat",
     "copy": "Kodu Kopyala",
     "copied": "Kopyalandı ✓",
-    "orViaSocial": "Veya sosyal medyada",
+    "orShareVia": "Veya paylaş",
+    "share": "Paylaş",
+    "message": "Shared Reminder'daki hatırlatıcı listeme katıl! Kod: {{code}}",
     "generating": "Kod oluşturuluyor..."
   },
   "workspaceDialog": {

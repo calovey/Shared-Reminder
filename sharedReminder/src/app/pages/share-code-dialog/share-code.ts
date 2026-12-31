@@ -1,15 +1,13 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { ChangeDetectorRef, Component, Inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TranslocoModule } from '@jsverse/transloco';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { WorkspaceService } from '../../core/services/workspaceService';
 
 @Component({
   standalone: true,
   selector: 'app-share-code-dialog',
-  imports: [CommonModule, TranslocoModule],
+  imports: [TranslocoModule],
   templateUrl: './share-code.html',
-  styleUrl: './share-code.scss',
 })
 export class ShareCodeDialog {
 
@@ -17,10 +15,16 @@ export class ShareCodeDialog {
   copied = false;
   workspaceCode = '';
 
+  /** The system share sheet (Web Share API): phones and some desktop browsers. */
+  readonly canShareNatively = typeof navigator.share === 'function';
+  whatsappUrl = '';
+  telegramUrl = '';
+
   constructor(
     private dialogRef: DialogRef<ShareCodeDialog>,
     private _cdr: ChangeDetectorRef,
     private _workspaceService: WorkspaceService,
+    private _transloco: TranslocoService,
     @Inject(DIALOG_DATA) public data: any
   ) { }
 
@@ -31,6 +35,7 @@ export class ShareCodeDialog {
     setTimeout(async () => {
       try {
         this.workspaceCode = await this._workspaceService.getOrCreateWorkspace();
+        this.buildShareLinks();
         this.isLoading = false;
         this._cdr.detectChanges();
       } catch (err) {
@@ -60,5 +65,40 @@ export class ShareCodeDialog {
       this.copied = false;
       this._cdr.detectChanges();
     }, 2000);
+  }
+
+  async shareNatively() {
+    if (!this.workspaceCode) return;
+
+    try {
+      await navigator.share({
+        title: 'Shared Reminder',
+        text: this.shareMessage(),
+        url: this.inviteLink(),
+      });
+    } catch (err) {
+      // Closing the share sheet rejects with AbortError: nothing to report.
+      if ((err as DOMException)?.name !== 'AbortError') console.error(err);
+    }
+  }
+
+  /** Opening this link joins the list (see the reminders/:code route). */
+  private inviteLink(): string {
+    return `${window.location.origin}/app/reminders/${this.workspaceCode}`;
+  }
+
+  private shareMessage(): string {
+    return this._transloco.translate('shareCode.message', { code: this.workspaceCode });
+  }
+
+  private buildShareLinks() {
+    if (!this.workspaceCode) return;
+
+    const link = this.inviteLink();
+    const message = this.shareMessage();
+
+    this.whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`${message}\n${link}`)}`;
+    this.telegramUrl =
+      `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(message)}`;
   }
 }

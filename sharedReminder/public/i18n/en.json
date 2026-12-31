@@ -135,7 +135,9 @@
     "close": "Close",
     "copy": "Copy Code",
     "copied": "Copied ✓",
-    "orViaSocial": "Or via social",
+    "orShareVia": "Or share via",
+    "share": "Share",
+    "message": "Join my reminder list on Shared Reminder! Code: {{code}}",
     "generating": "Generating code..."
   },
   "workspaceDialog": {
