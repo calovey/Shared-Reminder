@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Auth, createUserWithEmailAndPassword, updateProfile } from '@angular/fire/auth';
 import { Firestore } from '@angular/fire/firestore';
@@ -12,7 +11,7 @@ import { Icon } from '../../shared/icon/icon';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslocoModule, Icon],
+  imports: [FormsModule, RouterLink, TranslocoModule, Icon],
   templateUrl: './register.html',
   styleUrl: './register.scss',
 })

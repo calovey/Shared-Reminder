@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Auth, signInWithEmailAndPassword } from '@angular/fire/auth';
 import { browserSessionPersistence, indexedDBLocalPersistence, setPersistence } from 'firebase/auth';
@@ -11,7 +10,7 @@ import { Icon } from '../../shared/icon/icon';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslocoModule, Icon],
+  imports: [FormsModule, RouterLink, TranslocoModule, Icon],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
