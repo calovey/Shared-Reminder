@@ -1,5 +1,5 @@
 import { DialogRef } from '@angular/cdk/dialog';
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { WorkspaceService } from '../../core/services/workspace-service';
 import { Icon } from '../../shared/icon/icon';
@@ -8,6 +8,7 @@ import { Icon } from '../../shared/icon/icon';
   standalone: true,
   selector: 'app-share-code-dialog',
   imports: [TranslocoModule, Icon],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './share-code.html',
 })
 export class ShareCodeDialog {

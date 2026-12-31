@@ -1,11 +1,8 @@
 import { Routes } from '@angular/router';
-import { MainLayout } from './layout/main-layout';
-import { AuthShellComponent } from './pages/auth-shell/auth-shell';
-import { LoginComponent } from './pages/login/login';
-import { RegisterComponent } from './pages/register/register';
-import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password';
 import { authGuard, guestGuard } from './auth-guard';
 
+// Pages are loaded on demand, so the login page does not download the app (menu, dialogs,
+// push) and the app does not download the login pages.
 export const routes: Routes = [
   {
     path: '',
@@ -14,27 +11,28 @@ export const routes: Routes = [
   },
   {
     path: '',
-    component: AuthShellComponent,
+    loadComponent: () => import('./pages/auth-shell/auth-shell').then(m => m.AuthShellComponent),
     // Still signed in (e.g. the installed app opened at "/"): go straight to the app.
     canActivate: [guestGuard],
     children: [
       {
         path: 'login',
-        component: LoginComponent
+        loadComponent: () => import('./pages/login/login').then(m => m.LoginComponent)
       },
       {
         path: 'register',
-        component: RegisterComponent
+        loadComponent: () => import('./pages/register/register').then(m => m.RegisterComponent)
       },
       {
         path: 'forgot-password',
-        component: ForgotPasswordComponent
+        loadComponent: () =>
+          import('./pages/forgot-password/forgot-password').then(m => m.ForgotPasswordComponent)
       }
     ]
   },
   {
     path: 'app',
-    component: MainLayout,
+    loadComponent: () => import('./layout/main-layout').then(m => m.MainLayout),
     canActivate: [authGuard],
     children: [
       {

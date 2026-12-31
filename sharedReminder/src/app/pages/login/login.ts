@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Auth, signInWithEmailAndPassword } from '@angular/fire/auth';
 import { browserSessionPersistence, indexedDBLocalPersistence, setPersistence } from 'firebase/auth';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +12,7 @@ import { Icon } from '../../shared/icon/icon';
   standalone: true,
   imports: [FormsModule, RouterLink, TranslocoModule, Icon],
   templateUrl: './login.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './login.scss',
 })
 export class LoginComponent {

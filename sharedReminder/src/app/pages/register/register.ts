@@ -1,10 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Auth, createUserWithEmailAndPassword, updateProfile } from '@angular/fire/auth';
-import { Firestore } from '@angular/fire/firestore';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { FIRESTORE } from '../../core/firestore';
 import { NotificationService } from '../../core/services/notification-service';
 import { Icon } from '../../shared/icon/icon';
 
@@ -13,12 +13,13 @@ import { Icon } from '../../shared/icon/icon';
   standalone: true,
   imports: [FormsModule, RouterLink, TranslocoModule, Icon],
   templateUrl: './register.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './register.scss',
 })
 export class RegisterComponent {
   private notification = inject(NotificationService);
   private auth = inject(Auth);
-  private firestore = inject(Firestore);
+  private firestore = inject(FIRESTORE);
   private transloco = inject(TranslocoService);
 
   fullName = '';

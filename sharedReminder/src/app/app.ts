@@ -1,4 +1,4 @@
-import { ApplicationRef, Component, DestroyRef, inject } from '@angular/core';
+import { ApplicationRef, Component, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { filter, first } from 'rxjs';
@@ -11,6 +11,7 @@ import { NotificationService } from './core/services/notification-service';
   selector: 'app-root',
   imports: [RouterOutlet, ToastComponent],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss'
 })
 export class App {

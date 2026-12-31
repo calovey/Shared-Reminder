@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Auth } from '@angular/fire/auth';
-import { Firestore, collectionData } from '@angular/fire/firestore';
+import { collectionData } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
+import { FIRESTORE } from '../firestore';
 import { Reminder } from '../models/reminder-model';
 import {
     addDoc,
@@ -17,10 +18,8 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class ReminderService {
-    constructor(
-        private _firestore: Firestore,
-        private _auth: Auth
-    ) { }
+    private readonly _firestore = inject(FIRESTORE);
+    private readonly _auth = inject(Auth);
 
     private getCollection(workspaceCode: string) {
         return collection(this._firestore, `workspaces/${workspaceCode}/reminders`);

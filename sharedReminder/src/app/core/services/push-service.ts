@@ -1,12 +1,12 @@
 import { inject, Injectable, NgZone } from '@angular/core';
 import { FirebaseApp } from '@angular/fire/app';
 import { Auth } from '@angular/fire/auth';
-import { Firestore } from '@angular/fire/firestore';
 import { Router } from '@angular/router';
 import { deleteDoc, doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { deleteToken, getMessaging, getToken, isSupported, Messaging } from 'firebase/messaging';
 import { BehaviorSubject } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { FIRESTORE } from '../firestore';
 
 /**
  * - unsupported: this browser cannot receive web push
@@ -36,7 +36,7 @@ const TOKEN_KEY = 'push-token';
 export class PushService {
     private readonly app = inject(FirebaseApp);
     private readonly auth = inject(Auth);
-    private readonly firestore = inject(Firestore);
+    private readonly firestore = inject(FIRESTORE);
     private readonly zone = inject(NgZone);
     private readonly router = inject(Router);
 

@@ -1,14 +1,19 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode, inject, provideAppInitializer } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection, provideBrowserGlobalErrorListeners, isDevMode, inject, provideAppInitializer } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
 import { ThemeService } from './core/services/theme-service';
 import { environment } from '../environments/environment';
-import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
-import { provideAuth, getAuth } from '@angular/fire/auth';
-import { provideFirestore, getFirestore } from '@angular/fire/firestore';
-import { provideHttpClient } from '@angular/common/http';
+import { provideFirebaseApp, initializeApp, getApp } from '@angular/fire/app';
+import {
+  provideAuth,
+  initializeAuth,
+  indexedDBLocalPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
+} from '@angular/fire/auth';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { provideTransloco, TranslocoService } from '@jsverse/transloco';
 
@@ -31,17 +36,25 @@ function initLanguage() {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // Angular is zoneless by default since v21; the components still rely on zone.js.
+    provideZoneChangeDetection(),
     provideRouter(routes),
     provideFirebaseApp(() => initializeApp(environment.firebase)),
-    provideFirestore(() => getFirestore()),
-    provideAuth(() => getAuth()),
+    // Not getAuth(): it also sets up popup/redirect sign-in, which on mobile and Safari loads
+    // a Google iframe (and its third-party cookies) on every start. Google/Apple sign-in will
+    // need browserPopupRedirectResolver, passed to signInWithPopup() itself.
+    provideAuth(() =>
+      initializeAuth(getApp(), {
+        persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence],
+      })
+    ),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
     }),
     provideAppInitializer(initTheme),
     provideAppInitializer(initLanguage),
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     provideTransloco({
       config: {
         availableLangs,
@@ -49,7 +62,8 @@ export const appConfig: ApplicationConfig = {
         fallbackLang: 'tr',
         failedRetries: 0,
         missingHandler: {
-          useFallbackTranslation: true,
+          // true would download the fallback language on every start as well.
+          useFallbackTranslation: false,
           allowEmpty: true,
           logMissingKey: !isDevMode(),
         },
