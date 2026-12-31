@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, Input, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import { Icon } from '../../../shared/icon/icon';
 
 type LanguageOption = {
   code: string;
@@ -12,7 +13,7 @@ type LanguageOption = {
 @Component({
   selector: 'app-language-switcher',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, Icon],
   templateUrl: './language-switcher.html',
   styleUrl: './language-switcher.scss',
 })

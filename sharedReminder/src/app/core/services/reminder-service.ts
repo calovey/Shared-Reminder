@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Auth } from '@angular/fire/auth';
 import { Firestore, collectionData } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
-import { Reminder } from '../models/reminderModel';
+import { Reminder } from '../models/reminder-model';
 import {
     addDoc,
     collection,

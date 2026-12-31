@@ -270,3 +270,5 @@ FullStack Developer
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
+
+Icons are from [Font Awesome Free](https://fontawesome.com), licensed under [CC BY 4.0](https://fontawesome.com/license/free).

@@ -5,7 +5,7 @@ import { filter, first } from 'rxjs';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { ToastComponent } from './layout/components/toast/toast';
-import { NotificationService } from './core/services/notificationService';
+import { NotificationService } from './core/services/notification-service';
 
 @Component({
   selector: 'app-root',

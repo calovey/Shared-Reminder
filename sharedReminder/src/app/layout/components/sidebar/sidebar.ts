@@ -5,9 +5,9 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { APP_VERSION } from '../../../core/version';
-import { NotificationService } from '../../../core/services/notificationService';
-import { PushService } from '../../../core/services/pushService';
-import { WorkspaceEntry, WorkspaceService } from '../../../core/services/workspaceService';
+import { NotificationService } from '../../../core/services/notification-service';
+import { PushService } from '../../../core/services/push-service';
+import { WorkspaceEntry, WorkspaceService } from '../../../core/services/workspace-service';
 import { WorkspaceDialog, WorkspaceDialogMode } from '../../../pages/workspace-dialog/workspace-dialog';
 
 @Component({

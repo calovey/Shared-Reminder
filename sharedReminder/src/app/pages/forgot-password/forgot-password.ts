@@ -4,12 +4,13 @@ import { Auth, sendPasswordResetEmail } from '@angular/fire/auth';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { NotificationService } from '../../core/services/notificationService';
+import { NotificationService } from '../../core/services/notification-service';
+import { Icon } from '../../shared/icon/icon';
 
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslocoModule],
+  imports: [CommonModule, FormsModule, RouterLink, TranslocoModule, Icon],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.scss',
 })

@@ -33,7 +33,7 @@
                     class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-gray-400 transition-colors hover:text-indigo-500 dark:hover:text-indigo-400"
                     [attr.aria-label]="(showPassword ? 'auth.fields.hidePassword' : 'auth.fields.showPassword') | transloco"
                     [attr.aria-pressed]="showPassword">
-                    <i class="fa-solid" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                    <app-icon [name]="showPassword ? 'eye-slash' : 'eye'" />
                 </button>
             </div>
         </div>
@@ -48,7 +48,7 @@
                     class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-gray-400 transition-colors hover:text-indigo-500 dark:hover:text-indigo-400"
                     [attr.aria-label]="(showConfirmPassword ? 'auth.fields.hidePassword' : 'auth.fields.showPassword') | transloco"
                     [attr.aria-pressed]="showConfirmPassword">
-                    <i class="fa-solid" [ngClass]="showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                    <app-icon [name]="showConfirmPassword ? 'eye-slash' : 'eye'" />
                 </button>
             </div>
         </div>
