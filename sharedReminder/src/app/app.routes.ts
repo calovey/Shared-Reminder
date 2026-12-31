@@ -4,7 +4,7 @@ import { AuthShellComponent } from './pages/auth-shell/auth-shell';
 import { LoginComponent } from './pages/login/login';
 import { RegisterComponent } from './pages/register/register';
 import { ForgotPasswordComponent } from './pages/forgot-password/forgot-password';
-import { authGuard, guestGuard } from './auth.guard';
+import { authGuard, guestGuard } from './auth-guard';
 
 export const routes: Routes = [
   {

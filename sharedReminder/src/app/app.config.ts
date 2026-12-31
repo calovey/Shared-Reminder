@@ -1,9 +1,9 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode, APP_INITIALIZER } from '@angular/core';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode, inject, provideAppInitializer } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideServiceWorker } from '@angular/service-worker';
-import { ThemeService } from '../theme.service';
+import { ThemeService } from './core/services/theme-service';
 import { environment } from '../environments/environment';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideAuth, getAuth } from '@angular/fire/auth';
@@ -16,19 +16,16 @@ const availableLangs = ['en', 'tr', 'es', 'de'];
 type AppLang = 'en' | 'tr' | 'es' | 'de';
 
 
-export function initTheme(themeService: ThemeService) {
-  return () =>
-    themeService.setTheme((localStorage.getItem('theme') as 'light' | 'dark') || 'dark');
+function initTheme() {
+  inject(ThemeService).setTheme((localStorage.getItem('theme') as 'light' | 'dark') || 'dark');
 }
 
-export function initLanguage(translocoService: TranslocoService) {
-  return () => {
-    const savedLang = localStorage.getItem('lang') as AppLang | null;
-    const lang = savedLang && availableLangs.includes(savedLang) ? savedLang : 'en';
+function initLanguage() {
+  const savedLang = localStorage.getItem('lang') as AppLang | null;
+  const lang = savedLang && availableLangs.includes(savedLang) ? savedLang : 'en';
 
-    translocoService.setActiveLang(lang);
-    localStorage.setItem('lang', lang);
-  };
+  inject(TranslocoService).setActiveLang(lang);
+  localStorage.setItem('lang', lang);
 }
 
 export const appConfig: ApplicationConfig = {
@@ -42,18 +39,8 @@ export const appConfig: ApplicationConfig = {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
     }),
-    {
-      provide: APP_INITIALIZER,
-      useFactory: initTheme,
-      deps: [ThemeService],
-      multi: true
-    },
-    {
-      provide: APP_INITIALIZER,
-      useFactory: initLanguage,
-      deps: [TranslocoService],
-      multi: true
-    },
+    provideAppInitializer(initTheme),
+    provideAppInitializer(initLanguage),
     provideHttpClient(),
     provideTransloco({
       config: {

@@ -1,12 +1,13 @@
-import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { ChangeDetectorRef, Component, Inject } from '@angular/core';
+import { DialogRef } from '@angular/cdk/dialog';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { WorkspaceService } from '../../core/services/workspaceService';
+import { WorkspaceService } from '../../core/services/workspace-service';
+import { Icon } from '../../shared/icon/icon';
 
 @Component({
   standalone: true,
   selector: 'app-share-code-dialog',
-  imports: [TranslocoModule],
+  imports: [TranslocoModule, Icon],
   templateUrl: './share-code.html',
 })
 export class ShareCodeDialog {
@@ -25,7 +26,6 @@ export class ShareCodeDialog {
     private _cdr: ChangeDetectorRef,
     private _workspaceService: WorkspaceService,
     private _transloco: TranslocoService,
-    @Inject(DIALOG_DATA) public data: any
   ) { }
 
   async ngOnInit() {

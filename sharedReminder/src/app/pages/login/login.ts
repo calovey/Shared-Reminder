@@ -5,12 +5,13 @@ import { browserSessionPersistence, indexedDBLocalPersistence, setPersistence } 
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { NotificationService } from '../../core/services/notificationService';
+import { NotificationService } from '../../core/services/notification-service';
+import { Icon } from '../../shared/icon/icon';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslocoModule],
+  imports: [CommonModule, FormsModule, RouterLink, TranslocoModule, Icon],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })

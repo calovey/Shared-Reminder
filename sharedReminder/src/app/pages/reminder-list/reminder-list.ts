@@ -4,10 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { distinctUntilChanged, map, Subscription } from 'rxjs';
-import { Reminder } from '../../core/models/reminderModel';
-import { NotificationService } from '../../core/services/notificationService';
-import { ReminderService } from '../../core/services/reminderService';
-import { WorkspaceService } from '../../core/services/workspaceService';
+import { Reminder } from '../../core/models/reminder-model';
+import { NotificationService } from '../../core/services/notification-service';
+import { ReminderService } from '../../core/services/reminder-service';
+import { WorkspaceService } from '../../core/services/workspace-service';
 
 @Component({
   standalone: true,

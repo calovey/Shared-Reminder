@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './components/header/header';
 import { CommonModule } from '@angular/common';
 import { SidebarComponent } from './components/sidebar/sidebar';
-import { PushService } from '../core/services/pushService';
+import { PushService } from '../core/services/push-service';
 
 @Component({
   standalone: true,
