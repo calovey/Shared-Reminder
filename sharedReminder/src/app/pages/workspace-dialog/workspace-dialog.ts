@@ -1,6 +1,6 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, Inject } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { NotificationService } from '../../core/services/notification-service';
@@ -17,6 +17,7 @@ export interface WorkspaceDialogData {
   standalone: true,
   selector: 'app-workspace-dialog',
   imports: [CommonModule, FormsModule, TranslocoModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './workspace-dialog.html',
 })
 export class WorkspaceDialog {

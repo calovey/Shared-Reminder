@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { LanguageSwitcherComponent } from '../../layout/components/language-switcher/language-switcher';
 
@@ -7,6 +7,7 @@ import { LanguageSwitcherComponent } from '../../layout/components/language-swit
   standalone: true,
   imports: [RouterOutlet, LanguageSwitcherComponent],
   templateUrl: './auth-shell.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './auth-shell.scss',
 })
 export class AuthShellComponent { }

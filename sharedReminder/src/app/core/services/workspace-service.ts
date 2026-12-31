@@ -1,6 +1,5 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Auth } from '@angular/fire/auth';
-import { Firestore } from '@angular/fire/firestore';
 import {
     arrayUnion,
     doc,
@@ -10,6 +9,7 @@ import {
     updateDoc
 } from 'firebase/firestore';
 import { BehaviorSubject } from 'rxjs';
+import { FIRESTORE } from '../firestore';
 
 /** One entry in the user's sidebar: a workspace they created or joined with a code. */
 export interface WorkspaceEntry {
@@ -64,10 +64,10 @@ export class WorkspaceService {
     private loadedForUid: string | null = null;
     private loading: Promise<void> | null = null;
 
-    constructor(
-        private _firestore: Firestore,
-        private _auth: Auth
-    ) {
+    private readonly _firestore = inject(FIRESTORE);
+    private readonly _auth = inject(Auth);
+
+    constructor() {
         // Forget the previous user's lists on logout / account switch.
         this._auth.onAuthStateChanged((user) => {
             if ((user?.uid ?? null) !== this.loadedForUid) {

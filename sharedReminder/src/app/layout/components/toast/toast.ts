@@ -1,5 +1,5 @@
 import { AsyncPipe, CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { NotificationService } from '../../../core/services/notification-service';
 
@@ -8,6 +8,7 @@ import { NotificationService } from '../../../core/services/notification-service
   standalone: true,
   imports: [CommonModule, AsyncPipe, TranslocoModule],
   templateUrl: './toast.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './toast.scss',
 })
 export class ToastComponent {

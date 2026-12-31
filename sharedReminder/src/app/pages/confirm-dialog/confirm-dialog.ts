@@ -1,5 +1,5 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TranslocoModule } from '@jsverse/transloco';
 
 /** Translation keys of the texts shown in the dialog. */
@@ -15,6 +15,7 @@ export interface ConfirmDialogData {
   standalone: true,
   selector: 'app-confirm-dialog',
   imports: [TranslocoModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './confirm-dialog.html',
 })
 export class ConfirmDialog {
